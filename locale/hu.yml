@@ -8,14 +8,10 @@ misc: Egyéb
 qol: Kényelmi funkciók
 ai_housing: Házak okosabb építése
 ai_housing_descr: 'Az MI-urak okosabban kezelik a lakóházaikat: módosíthatók a házépítés leállításának feltételei, és megakadályozható a házak lebontása. Így az MI általában gyorsabban terjeszkedik és hamarabb jut új dolgozókhoz a játék elején.'
-ai_build_housing: Szabad férőhelyek beállítása az új parasztoknak
-ai_build_housing_descr: |-
-  A még szabad férőhelyek száma alapján határozza meg, mikor hagyja abba az MI a házépítést. Az alapjátékban ez az érték 0, ezért az MI csak akkor épít új házat, ha az összes meglévő megtelt.
-  Ez a beállítás a felesleges házak lebontását is megakadályozza.
-ai_campfire_housing: A tábortűznél várakozó parasztok helyének beállítása
-ai_campfire_housing_descr: |-
-  Beállítja, legfeljebb hány paraszt lehet az MI tábortüzénél, mielőtt az MI leállítja a további házépítést.
-  Ez a beállítás a felesleges házak lebontását is megakadályozza.
+ai_build_housing: Szabad lakóhely
+ai_build_housing_descr: 'Az MI nem épít házat, amíg ennyi szabad lakóhelye van. Az eredeti játékban az érték 0: csak akkor épít, ha minden ház megtelt. Az MI a felesleges házait sem bontja le.'
+ai_campfire_housing: Tétlen parasztok a tábortűznél
+ai_campfire_housing_descr: Az MI abbahagyja a házépítést, ha ennyi paraszt vár a tábortüzénél. Az MI a felesleges házait sem bontja le.
 ai_delete_housing: Ez a beállítás kizárólag az MI felesleges házainak lebontását akadályozza meg.
 ai_demolish: Az MI Lord lerombol mindent hogy pénzhez jusson deaktiválása
 ai_demolish_descr: Ha az MI veszélyben érzi magát, gazdasági vagy védelmi épületeket bont le, hogy gyorsan pénzt szerezzen katonákra. Ez néha látható ok nélkül is megtörténik, és gyakran rossz stratégia. Az alábbi, pénzszerzés céljából végzett bontások kikapcsolhatók.
@@ -24,17 +20,12 @@ ai_demolish_trapped: Ha bezárva
 ai_demolish_walls: Várépületek
 ai_access: Az elérhetetlen épületek ne kerüljenek lerombolásra
 ai_access_descr: Megakadályozza azt, hogy az MI lerombolja azt az épületet amihez nem lehet hozzáférni. Ezáltal kijavítható az a hiba, hogy az MI ne építse meg és rombolja le újra és újra mindig azt az épületet amihez nem tudnak eljutni.
-ai_addattack: Megnövelt további támadó egységek mértéke
-ai_addattack_descr: Az eredeti játékban minden egyes támadás után az egységek száma a következő támadáskor átlagosan 5 egységgel lesz megnövelve. Ez az érték minden MI Lordnak ugyanannyi és itt tudod megváltoztatni.
-ai_addattack_alt_descr: |-
-  Alternatív megoldásként, a további csatlakozó egységek számát az első támadás erősségétől függetlenné lehet tenni. De mivel minden MI Lord különböző számú egységet használ az első támadásnál, ezzel együtt a következő támadások is skálázódnak ahelyett, hogy minden MI Lordnak ugyanaz az értéke lenne.
-  Például: Skálázási faktor = 0,5
-  Szultán támadásainak száma = 10, 15, 20, 25, ...
-  Szaladin támadásainak száma = 50, 75, 100, 125, ...
+ai_addattack: Hadsereg növekedése hullámonként
+ai_addattack_descr: 'Megadja, mennyivel nő az MI támadó serege minden fő támadással. Az eredeti játékban ez fix 5 egység. Az arányos növekedés ehelyett minden úr első támadó seregét szorozza: 0,5-nél egy 10 fős sereg hullámonként 5-tel nő.'
 ai_assaultswitch: Ostrom közben ne változtasson az MI támadási-célpontot
 ai_assaultswitch_descr: Azok az MI Lordok akik a legerősebbet vagy a leggyengébbet támadták meg, néha hajlamosak voltak a támadás közepén célpontot változtatni, és az egységeiket elküldeni a másik várhoz. Ezzel a beállítással, ez már nem fordul elő, mihelyst a támadást megkezdte, viszont a vár előtti egységek gyülekezésekor még előfordulhat, hogy célpontot vált.
-ai_attacklimit: Megnövelt támadó egység limit az MI Lordoknak
-ai_attacklimit_descr: Az eredeti játékban a további egységek limitje, akik az első támadás után csatlakoznak 200-ra van korlátozva. Itt tudod megváltoztatni ezt a korlátozást.
+ai_attacklimit: Támadó sereg felső határa
+ai_attacklimit_descr: Az MI támadó serege legfeljebb az első támadás mérete plusz ez az érték lehet (az eredetiben 200). A határon az MI leállítja a toborzást és a fő támadásokat. Nagyon magas értékek hosszú játékban elérhetik az egységkorlátot, és nem jelennek meg új parasztok.
 ai_attacktarget: MI támadási-célpont beállítása
 ai_attacktarget_descr: |-
   Felülírhatod, hogyan választanak támadási célpontot az MI-urak.
@@ -42,8 +33,8 @@ ai_attacktarget_descr: |-
 ai_attacktarget_nearest: A legközelebbi ellenség
 ai_attacktarget_richest: A leggazdagabb ellenség
 ai_attacktarget_weakest: A leggyengébb ellenség
-ai_attackwave: Támadási hullámok feljavítása
-ai_attackwave_descr: Az eredeti játékban az MI mindig csak annyi egységet küld el egyszerre amennyi elérhető várfal van. Azok a várak amik épületekkel vannak körülépítve, azokat az egységek csak elvétve támadják meg. Ezzel a beállítással az egységek az épületeket és az ostromsátrakat is megtámadják illetve azt a várfalat is amit már egy másik támadó egység rombol. Továbbá az MI mostantól több egységet küld az ellenséges vártoronyra, amint észrevesz egy oda vezető utat.
+ai_attackwave: Aktívabb MI-támadások
+ai_attackwave_descr: Több támadó oszthat meg egy falszakaszt, és olyan épületeket és tornyokat is támadnak, amelyeket korábban figyelmen kívül hagytak. Áttörés után minden megmaradt támadó a vártoronyhoz indul. Az érték azon támadók százaléka, akik áttörés előtt a váron kívüli épületeket támadják.
 ai_buywood: Elegendő fa vásárlása
 ai_buywood_descr: Ahhoz hogy az íjkészítők stb. ne vigyék el mindig a megvásárolt fát. Az MI ezzel a beállítással mindig 2 fával többet vesz, mint ami szükséges az épületek építéséhez.
 ai_defense: Várvédő egységek megerősítése kijavítva
@@ -63,8 +54,8 @@ ai_rebuild: Kijavított MI javítások
 ai_rebuild_descr: Ezzel a beállítással az MI Lordok megjavítják a toronyromokat is, enyhén megrongált várfalakat, továbbá mérnökök-, alagútásók céhet és olajfőző kunyhót ha a helyük megmaradt. Továbbá az MI most már képes építeni a kőfejtők helye felett is.
 ai_recruitinterval: Megnövelt toborzási sebesség
 ai_recruitinterval_descr: Átállítja minden MI Lordnak a toborzási intervallumát a legkisebb értékre. (Patkány/Richárd szint)
-ai_recruitstate_initialtimer: Az MI a megadott ideig az AIC paraméterek alapján toborozzon
-ai_recruitstate_initialtimervalue_descr: Az értéknek add meg azon hónapok számát, amikor az MI az AIC fájlban megadott toborzási sebeséggel toboroz kizárólag védekező egységeket, ha már teljesen megerősítette a védelmét, akkor támadó egységeket fog toborozni
+ai_recruitstate_initialtimer: Kezdetben csak védők toborzása
+ai_recruitstate_initialtimervalue_descr: Ennyi hónapig az MI csak védőket toboroz, hacsak nincs tele a védőkészlete. Az eredeti játékban ez 6 hónap.
 ai_tethers: Ökörkarámok korlátozása MI-lordként legfeljebb 10-re
 ai_tethers_descr: Az MI általában minden új kőfejtőhöz épít egy új ökörkarámot, még akkor is, ha ezzel túllépi a lordonkénti szokásos 10-es korlátot. Ez ökörkarám-túlzáshoz vezethet, elérve az MI-lord lakossági korlátját, így nem születnek új parasztok. Ezzel a beállítással letiltható ennek az extra ökörkarámnak az elhelyezése új kőfejtő építésekor.
 ai_towerengines: Az MI tornyaira építhető ostromgépek számának növelése
@@ -85,8 +76,8 @@ o_fast_placing: Fast placing
 o_fast_placing_descr: |-
   A bal egérgomb nyomva tartásával folyamatosan helyezhetők el a következő építmények:
   gyilkos vermek, favágókunyhók, jó és rossz dolgok, malmok, kutak, pékségek és kunyhók.
-o_firecooldown: Eloltott épületek tűzálló idejének beállítása
-o_firecooldown_descr: Az az időtartam, amely alatt az eloltott épületek nem gyulladhatnak ki újra. Az alapjátékban ez 2000 játéktick, ami 2 és fél hónapnak felel meg.
+o_firecooldown: Tűzvédelem oltás után
+o_firecooldown_descr: Az eloltott épületek ennyi játéktickig nem gyulladhatnak meg újra. Az eredeti játékban ez 2000 tick, körülbelül két és fél hónap.
 o_fix_baker_disappear: Eltűnő pék hibajavítás
 o_fix_baker_disappear_descr: Kijavítja azt a hibát, amikor a pék eltűnik ha a raktárban nem találja meg a kiválasztott helyen a lisztet.
 o_fix_fletcher_bug: Íjkészítő hibajavítás
@@ -102,12 +93,7 @@ o_fix_rapid_deletion_bug_descr: Deleting buildings with a fast auto clicker no l
 o_freetrader: Ingyen piac
 o_freetrader_descr: Mivel néha az MI magának add sakk-mattot, ha nincs elég fája és a piacát lerombolták. Itt tudod beállítani hogy a piac építése ingyenes legyen.
 o_gamespeed: Bővített játéksebesség limit
-o_gamespeed_descr: |-
-  A játéksebességet mostantól a következőképpen lehet megváltoztatni:
-   - 10-től 90-ig 5 lépésben
-   - 90-től 200-ig 10 lépésben
-   - 200-tól 1000-ig 100 lépésben
-  Az új értékek elérhetők a játékban a +- billentyűk segítségével, a csúszka a játékmenüben változatlanul maradt.
+o_gamespeed_descr: 'Játéksebességeket ad hozzá 10 és 1000 között: 90-ig 5-ös, 200-ig 10-es, felette 100-as lépésekben. Játék közben a + és - billentyűkkel állíthatók; a játékmenü csúszkája megtartja a tartományát.'
 o_healer: A gyógyító ellátja a sérülteket
 o_healer_descr: A gyógyszertár gyógyítója mostantól megkeresi a sérült harcosokat, civileket, állatokat és meggyógyítja őket. A hozzá legközelebb lévő célpontokat gyógyítja először. Minden gyógyító animációval kb. egy lándzsás 1/3 életerejét állítja helyre. A kertekben való mászkálás és a pestisfelhő felkeresése ez által nem lesz lecserélve! Csak a várban való mászkálása lesz kihagyva, ha van sebesült a hatótávolságán belül.
 o_increase_path_update_tick_rate: Elérhető útvonalak gyakoribb ellenőrzése
@@ -157,14 +143,9 @@ u_fix_applefarm_blocking_descr: Az almatermesztő nem várakozik, ha az almáske
 u_fix_lord_animation_stuck_movement: Lord animáció visszaállítása az épületek lerombolása után
 u_fix_lord_animation_stuck_movement_descr: Ezzel a változtatással egy épület lerombolása után a Lord a kiindulási animációra tér vissza. Mostantól nem marad a leromboló animációban.
 u_laddermen: Megnövelt védelem a létrás egységnek a távolsági egységek ellen
-u_laddermen_descr: |2-
-   - A létrás egység 5 helyett 12 nyíl találat után hal meg
-   - A létrás egység 2 helyett 5 számszeríj nyílvessző találat vagy parittyakő találat után hal meg
-   - A létrás egység 4 helyett 20 aranyba kerül
+u_laddermen_descr: A létrás egység 5 helyett 12 nyíltalálat, és 2 helyett 5 számszeríj- vagy parittyatalálat után hal meg. 4 helyett 20 aranyba kerül.
 u_spearmen: Megnövelt védelem a lándzsás egységnek a távolsági egységek ellen
-u_spearmen_descr: |2-
-   - A lándzsás egység 3 helyett 5 nyíl találat után hal meg
-   - A lándzsás egység épphogy túlél egy számszeríj nyílvessző találatot
+u_spearmen_descr: A lándzsás egység 3 helyett 5 nyíltalálat után hal meg, és túlél egy számszeríjvesszőt ahelyett, hogy belehalna.
 u_spearmen_run: A lándzsás egység sétálás helyett alapból fut
 u_spearmen_run_descr: A lándzsás egység lassú sétálás helyett alapból futni fog. A lándzsás olyan gyorsan fut, mint egy rabszolga vagy buzogányos.
 u_tanner_fix: A tímárok ugyanazt a tehenet választják javítás
@@ -177,3 +158,31 @@ ui.black: Fekete
 ui.purple: Lila
 ui.lightblue: Világoskék
 ui.green: Zöld
+cat_ai_building_repair: Épületek elhelyezése és javítása
+cat_attacks_raids: Támadások és portyák
+cat_balance_files: Egyensúlyfájlok és szabályok
+cat_building_farming: Építés és gazdálkodás
+cat_building_repair_qol: Építés és javítás
+cat_buildings_placement: Épületek és elhelyezés
+cat_castle_access: Várbejárás és védművek
+cat_castle_defence: Várvédelem
+cat_display_camera: Megjelenítés és kamera
+cat_economy_controls: Gazdasági vezérlés
+cat_economy_upkeep: Gazdaság és fenntartás
+cat_game_speed: Játéksebesség
+cat_lobby_multiplayer: Előtér és többjátékos mód
+cat_production_supplies: Termelés és ellátás
+cat_recruitment_defenders: Toborzás és védők
+cat_siege_digging: Ostromgépek és ásás
+cat_siege_targeting: Ostrom és célpontválasztás
+cat_skirmish_setup: Csatajáték beállítása
+cat_sound: Hang
+cat_trade_economy: Kereskedelem és gazdaság
+cat_unit_controls: Egységirányítás
+cat_unit_orders: Egységparancsok és célpontok
+cat_units_armour: Egységmozgás és páncél
+cat_walls_ladders: Falak, lépcsők és létrák
+cat_worker_routes: Munkásútvonalak és szállítások
+cat_workers_healing: Munkások és gyógyítás
+ai_addattack_absolute: Fix növekedés (egység)
+ai_addattack_relative: Arányos növekedés (szorzó)

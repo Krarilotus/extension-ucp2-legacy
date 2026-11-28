@@ -8,14 +8,10 @@ misc: Divers
 qol: Qualité de vie
 ai_housing: Gestion plus intelligente des logements
 ai_housing_descr: Laisser les seigneurs IA gérer leurs logements plus intelligemment en ajustant leurs critères pour arrêter de construire de nouvelles maisons et en empêchant l'IA de supprimer des maisons. Cela permet généralement à l'IA de s'étendre plus rapidement et de produire de nouveaux travailleurs plus vite au début de la partie.
-ai_build_housing: Ajuster les espaces vides pour que les paysans apparaissent
-ai_build_housing_descr: |-
-  Ajuste quand les IA arrêteront de construire des maisons en fonction de l'espace encore disponible pour de nouveaux paysans. Dans la version vanilla, cette valeur est de 0, donc l'IA ne construit de nouvelles maisons que si toutes les maisons sont entièrement peuplées.
-  Cette option empêche également les IA de démolir leurs maisons supplémentaires.
-ai_campfire_housing: Ajuster l'espace pour les paysans oisifs autour du feu de camp
-ai_campfire_housing_descr: |-
-  Ajuste le nombre maximum de paysans aux feux de camp des IA, avant que les IAs arrêtent de construire de nouvelles maisons.
-  Cette option empêche également les IAs de démolir leurs maisons supplémentaires.
+ai_build_housing: Logements libres
+ai_build_housing_descr: 'L''IA cesse de construire des maisons tant qu''il lui reste autant de logements libres. Dans le jeu d''origine, la valeur est 0 : elle ne construit que lorsque toutes les maisons sont pleines. L''IA ne démolit plus non plus ses maisons en trop.'
+ai_campfire_housing: Paysans inactifs au feu de camp
+ai_campfire_housing_descr: L'IA cesse de construire des maisons dès que ce nombre de paysans attend à son feu de camp. L'IA ne démolit plus non plus ses maisons en trop.
 ai_delete_housing: Cette option empêche exclusivement les IAs de démolir leurs maisons supplémentaires.
 ai_demolish: Démolir des bâtiments pour de l'argent
 ai_demolish_descr: Si les IA se sentent sous pression, elles démolissent leurs bâtiments économiques ou de fortification afin d'obtenir rapidement de l'argent pour acheter des troupes. Cette fonction semble parfois se déclencher sans raison apparente et la démolition de ces bâtiments est souvent une mauvaise stratégie. Les types suivants de démolition de bâtiments pour obtenir de l'argent peuvent être désactivés.
@@ -24,15 +20,12 @@ ai_demolish_trapped: Bâtiments inaccessibles
 ai_demolish_walls: Bâtiments de fortification
 ai_access: Pas de démolition de bâtiments inaccessibles
 ai_access_descr: L'IA ne démolit plus et ne reconstruit plus ses bâtiments en continu, lorsqu'ils ne peuvent pas être atteints par un travailleur.
-ai_addattack: Changement de l'augmentation du taux de troupes d'attaque supplémentaires
-ai_addattack_descr: Dans la version vanilla, chaque seigneur IA augmente son armée de 5 unités supplémentaires pour chaque attaque principale. Vous pouvez ajuster cette quantité ici.
-ai_addattack_alt_descr: "Vous pouvez également laisser les seigneurs IA augmenter leur armée d'un pourcentage basé sur la taille initiale de leur armée, qui elle est unique pour chaque seigneur.\nExemple : Facteur d'échelle = 0,5\nTroupes d'attaque du sultan = 10, 15, 20, 25, ... \nTroupes d'attaque de Saladin = 50, 75, 100, 125, ..."
+ai_addattack: Croissance de l'armée par vague
+ai_addattack_descr: 'Définit de combien l''armée d''attaque de l''IA grandit à chaque attaque principale. Dans le jeu d''origine, c''est un ajout fixe de 5 troupes. L''augmentation proportionnelle multiplie plutôt la première armée d''attaque de chaque seigneur : avec 0,5, une armée de 10 grandit de 5 par vague.'
 ai_assaultswitch: Désactiver le changement de cibles d'attaque de l'IA pendant un siège
 ai_assaultswitch_descr: Les IA dont la cible était réglée sur l'or ou le plus faible réévaluaient parfois la cible à attaquer au milieu d'un siège, faisant passer leurs troupes à travers toute la carte. Avec cette correction, l'IA s'en tiendra à la cible choisie précédemment.
-ai_attacklimit: Ajuster la limite de l'IA pour le recrutement des troupes d'attaque
-ai_attacklimit_descr: |-
-  Le nombre d'unités de l'armée principale de l'IA est plafonné à la taille de sa première attaque plus cette valeur (200 dans vanilla). Une fois cette limite atteinte, l'IA cesse de recruter des troupes et n'envoie plus d'attaques principales.
-  REMARQUE : Des valeurs très élevées peuvent entraîner l'atteinte de la limite globale d'unités dans les parties plus longues, avec pour conséquence l'impossibilité pour les paysans de réapparaître.
+ai_attacklimit: Limite de l'armée d'attaque
+ai_attacklimit_descr: L'armée d'attaque de l'IA est plafonnée à la taille de sa première attaque plus cette valeur (200 dans le jeu d'origine). Au plafond, l'IA cesse de recruter et n'envoie plus d'attaques principales. Des valeurs très élevées peuvent atteindre la limite d'unités dans les longues parties, et plus aucun paysan n'apparaît.
 ai_attacktarget: Remplacer les cibles d'attaque de l'IA
 ai_attacktarget_descr: |-
   Vous pouvez modifier la façon dont tous les seigneurs IA choisissent leurs cibles d'attaque.
@@ -40,12 +33,8 @@ ai_attacktarget_descr: |-
 ai_attacktarget_nearest: Ennemi le plus proche
 ai_attacktarget_richest: Ennemi le plus riche
 ai_attacktarget_weakest: Ennemi le plus faible
-ai_attackwave: Comportement plus actif de l'IA en attaque
-ai_attackwave_descr: |-
-  Dans la version vanilla, l'IA n'envoie qu'un seul soldat par pan de mur lors d'une attaque et le reste de l'armée attend qu'un segment se libère s'il y a plus de troupes que de cases de mur disponibles.
-  Cette option permet à l'IA d'envoyer plusieurs unités par segment de mur pour le détruire plus vite, et aussi d'attaquer les bâtiments et tours auparavant ignorés.
-  Dès qu'une brèche est ouverte, l'IA envoie toutes ses troupes d'attaque restantes vers le donjon ennemi.
-  Réglez ci-dessous la part des troupes qui attaquent les bâtiments hors du château avant l'ouverture d'une brèche :
+ai_attackwave: Attaques de l'IA plus actives
+ai_attackwave_descr: Plusieurs assaillants peuvent se partager un pan de mur et attaquent aussi les bâtiments et les tours qu'ils ignoraient. Après une brèche, tous les assaillants restants marchent sur le donjon. La valeur est le pourcentage d'assaillants qui attaquent les bâtiments hors du château avant une brèche.
 ai_buywood: Acheter du bois supplémentaire
 ai_buywood_descr: Dans la version vanilla, lorsqu'elles construisent un bâtiment, les IAs ne stockent du bois que pour le prix exact du bâtiment qu'elles s'apprêtent à construire. Cela ne laisse aucun matériau restant pour la production active d'armes consommant du bois. Dans ce cas-là, 2 bois supplémentaires sont stockés par l'IA afin d'éviter ce problème.
 ai_defense: Renouvellement plus fiable des défenseurs du château
@@ -67,8 +56,8 @@ ai_recruitinterval: Augmentation de la vitesse de recrutement de base
 ai_recruitinterval_descr: |-
   Règle l'intervalle de recrutement de toutes les IAs à la valeur la plus basse, recrutant aussi vite que le Rat/Richard dans le version vanilla.
   NOTE : Il existe une façon plus granulaire de régler la vitesse de recrutement individuelle pour les IA AIC en utilisant le module aiSwapper.
-ai_recruitstate_initialtimer: Fixer la durée initiale des IA jusqu'à ce qu'elles recrutent en fonction des paramètres de l'AIC
-ai_recruitstate_initialtimervalue_descr: Ajuste le nombre de mois pendant lesquels l'IA recrutera exclusivement des troupes de défense, à moins que sa réserve d'unités de défense ne soit pleine. Dans la version vanilla, cette période s'étend sur 6 mois.
+ai_recruitstate_initialtimer: Recrutement défensif au départ
+ai_recruitstate_initialtimervalue_descr: Pendant ce nombre de mois, l'IA ne recrute que des défenseurs, sauf si sa réserve de défenseurs est pleine. Dans le jeu d'origine, c'est 6 mois.
 ai_tethers: Fixer les attaches à bœufs à un maximum de 10 par seigneur IA
 ai_tethers_descr: Habituellement, l'IA construit une nouvelle attache à bœufs pour chaque nouvelle carrière qu'elle construit, même si elle dépasse la limite habituelle de 10 attaches de bœuf par seigneur. Cela peut conduire à un spam de bœufs, atteignant la limite de logement pour un seigneur IA, ce qui fait qu'aucun nouveau paysan n'apparaît. Avec ce paramètre, vous pouvez désactiver le placement d'une attache à bœufs supplémentaire lorsqu'une nouvelle carrière est construite.
 ai_towerengines: Relever la limite des engins de siège sur les tours de l'IA
@@ -93,8 +82,8 @@ o_fast_placing: Placement continu pour les bâtiments communs
 o_fast_placing_descr: |-
   Maintenir le bouton gauche de la souris enfoncé placera continuellement les bâtiments suivants :
   Fosses à pics, cabanes de bûcherons, bons et mauvais augures, moulins, réservoirs d'eau, boulangeries et masures.
-o_firecooldown: Ajuste la période pendant laquelle les bâtiments ne peuvent pas prendre feu après extinction.
-o_firecooldown_descr: La durée pendant laquelle les bâtiments éteints ne peuvent pas reprendre feu. Dans la version vanilla, la durée est de 2000 ticks de jeu, ce qui équivaut à 2 mois et demi.
+o_firecooldown: Protection contre le feu après extinction
+o_firecooldown_descr: Les bâtiments éteints ne peuvent pas reprendre feu pendant ce nombre de ticks de jeu. Dans le jeu d'origine, c'est 2000 ticks, environ deux mois et demi.
 o_fix_baker_disappear: Corrige le bug où les boulangers disparaissent
 o_fix_baker_disappear_descr: Les boulangers ne disparaissent plus lorsqu'ils ne trouvent pas de farine dans leur réserve ciblée.
 o_fix_fletcher_bug: Corrige le bug où la trajectoire des facteurs d'arc est inefficace
@@ -110,12 +99,7 @@ o_fix_rapid_deletion_bug_descr: La suppression de bâtiments à l'aide d'un auto
 o_freetrader: Marché (bâtiment) gratuit
 o_freetrader_descr: Cette option fait en sorte que le marché ne coûte aucune ressource afin d'éviter que l'IA ne se retrouve bloquée parce qu'elle n'a pas assez de ressources pour le construire. Dans les parties multijoueur, cela évite de devoir redémarrer complètement ou de démolir des bâtiments pour obtenir du bois lorsqu'un comptoir commercial est oublié.
 o_gamespeed: Extension des limites de vitesse du jeu
-o_gamespeed_descr: |-
-  Permet de modifier la vitesse de jeu de la manière suivante:
-  - De 10 à 90 par intervalles de 5
-  - De 90 à 200 par intervalles de 10
-  - De 200 à 1000 par intervalles de 100
-  Les nouvelles valeurs ne sont disponibles qu'en jeu via les touches +-, le curseur dans le menu du jeu reste inchangé.
+o_gamespeed_descr: 'Ajoute des vitesses de jeu de 10 à 1000 : par pas de 5 jusqu''à 90, de 10 jusqu''à 200, puis de 100. Utilisez les touches + et - en jeu ; le curseur de vitesse du menu garde sa plage.'
 o_healer: L'apothicaire peut désormais faire office de guérisseur.
 o_healer_descr: "Le soigneur du bâtiment de l'apothicaire recherche désormais activement les soldats, les engins de siège, les civils et les animaux blessés pour les soigner. Les cibles les plus proches sont traitées en premier. Chaque animation de guérison permet de récupérer environ 1/3 de la santé d'un lancier. La promenade dans les jardins et la recherche des nuages de peste ne sont pas remplacées. \nSeule la promenade dans le château est sautée jusqu'à ce qu'il n'y ait plus de cibles blessées dans la zone."
 o_increase_path_update_tick_rate: Vérifier plus souvent les chemins disponibles
@@ -165,14 +149,9 @@ u_fix_applefarm_blocking_descr: Les producteurs de pommes ne peuvent plus être 
 u_fix_lord_animation_stuck_movement: Réinitialise l'animation du seigneur après la destruction de bâtiments
 u_fix_lord_animation_stuck_movement_descr: Remettre la posture du seigneur debout après qu'il ait cessé de se déplacer ou détruit un bâtiment. D'habitude, il reste penché vers le sol.
 u_laddermen: Augmentation de l'armure des écheliers contre les unités à distance
-u_laddermen_descr: |-
-  - Les écheliers meurent après 12 coups de flèche au lieu de 5
-  - Les écheliers meurent après 5 tirs d'arbalète ou de fronde au lieu de 2
-  - Les écheliers coûtent 20 or au lieu de 4
+u_laddermen_descr: Les écheliers meurent après 12 coups de flèche au lieu de 5 et après 5 tirs d'arbalète ou de fronde au lieu de 2. Ils coûtent 20 or au lieu de 4.
 u_spearmen: Augmentation de l'armure des lanciers contre les unités à distance
-u_spearmen_descr: |-
-  - Les lanciers ne meurent qu'après 5 coups de flèche au lieu de 3
-  - Les lanciers survivent à peine à un carreau d'arbalète au lieu d'être tués d'un seul coup.
+u_spearmen_descr: Les lanciers meurent après 5 coups de flèche au lieu de 3 et survivent à un carreau d'arbalète au lieu d'en mourir.
 u_spearmen_run: Les lanciers courent par défaut au lieu de marcher.
 u_spearmen_run_descr: Fait en sorte que les lanciers courent par défaut comme les esclaves et les massiers.
 u_tanner_fix: Corrige le bug où les tanneurs reviennent sans vache
@@ -185,3 +164,31 @@ ui.black: Noir
 ui.purple: Violet
 ui.lightblue: Bleu clair
 ui.green: Vert
+cat_ai_building_repair: Placement et réparation des bâtiments
+cat_attacks_raids: Attaques et raids
+cat_balance_files: Fichiers et règles d'équilibrage
+cat_building_farming: Construction et agriculture
+cat_building_repair_qol: Construction et réparation
+cat_buildings_placement: Bâtiments et placement
+cat_castle_access: Accès et défenses du château
+cat_castle_defence: Défense du château
+cat_display_camera: Affichage et caméra
+cat_economy_controls: Commandes économiques
+cat_economy_upkeep: Économie et entretien
+cat_game_speed: Vitesse du jeu
+cat_lobby_multiplayer: Salon et multijoueur
+cat_production_supplies: Production et approvisionnement
+cat_recruitment_defenders: Recrutement et défenseurs
+cat_siege_digging: Engins de siège et creusement
+cat_siege_targeting: Siège et ciblage
+cat_skirmish_setup: Configuration de l'escarmouche
+cat_sound: Son
+cat_trade_economy: Commerce et économie
+cat_unit_controls: Contrôle des unités
+cat_unit_orders: Ordres et ciblage des unités
+cat_units_armour: Déplacement et armure des unités
+cat_walls_ladders: Murs, escaliers et échelles
+cat_worker_routes: Trajets et livraisons des ouvriers
+cat_workers_healing: Ouvriers et soins
+ai_addattack_absolute: Augmentation fixe (troupes)
+ai_addattack_relative: Augmentation proportionnelle (facteur)

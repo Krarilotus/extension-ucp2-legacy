@@ -8,14 +8,10 @@ misc: Miscellaneous
 qol: Quality of Life
 ai_housing: Smarter housing management
 ai_housing_descr: Let the AI lords manage their housing smarter by adjusting their criteria when to stop building new houses and preventing the AI to delete houses all together. This generally lets the AI expand faster and spawn new workers quicker at the beginning of the game.
-ai_build_housing: Adjust empty space for peasants to spawn
-ai_build_housing_descr: |
-  Adjust when AIs will stop building houses by their still available empty space for new peasants. In vanilla this value is 0, hence the AI is only building new houses if all houses are fully populated.
-  This option also prevents the AIs from demolishing their extra houses.
-ai_campfire_housing: Adjust room for idle peasants at the campfire
-ai_campfire_housing_descr: |
-  Adjust the maximum amount of peasants at the AIs' campfires, before the AIs stop building new houses.
-  This option also prevents the AIs from demolishing their extra houses.
+ai_build_housing: Spare housing space
+ai_build_housing_descr: The AI stops building houses while it has this much free housing space. The game default is 0, so it builds only when all houses are full. The AI also stops demolishing extra houses.
+ai_campfire_housing: Idle peasants at the campfire
+ai_campfire_housing_descr: The AI stops building houses once this many peasants wait at its campfire. The AI also stops demolishing extra houses.
 ai_delete_housing: This option exclusively prevents the AIs from demolishing their extra houses.
 ai_demolish: Demolishing buildings for money
 ai_demolish_descr: |
@@ -26,21 +22,13 @@ ai_demolish_walls: Fortification buildings
 ai_access: No demolishing of inaccessible buildings
 ai_access_descr: |
   The AI will no longer demolish and rebuild its buildings continuously, when they can't be reached by a worker.
-ai_addattack: Change the increase of army per attack wave
-ai_addattack_descr: |
-  In vanilla each AI lord increases their army by 5 additional units for each main attack. You can adjust the amount here.
-ai_addattack_alt_descr: |
-  Alternatively, you can let the AI lords increase their army by a percentage of their initial army size, which is unique for each lord.
-  Example: Scale factor = 0.5
-  Sultan's attack troops = 10, 15, 20, 25, ... 
-  Saladin's attack troops = 50, 75, 100, 125, ...
+ai_addattack: Army growth per attack wave
+ai_addattack_descr: 'Sets how much the AI''s attack army grows with each main attack. The game default is a fixed 5 troops. Proportional increase multiplies each lord''s first attack army instead: with 0.5, an army of 10 grows by 5 per wave.'
 ai_assaultswitch: Disable AI switching attack targets during a siege
 ai_assaultswitch_descr: |
   AIs with the target choice set to gold or weakest were sometimes reevaluating who they would attack in the midst of a siege, running their troops across the whole map. With this fix, the AI will stick with their previously chosen target.
-ai_attacklimit: Adjust AI limit for recruiting attack troops
-ai_attacklimit_descr: |
-  The AI's number of main army units are capped at the size of their first attack plus this value (200 in vanilla). After reaching this limit, the AI stops recruiting troops and no longer sends out main attacks.
-  NOTE: Very high values can cause the global unit limit to be reached in longer games, resulting in peasants being unable to spawn.
+ai_attacklimit: Attack army limit
+ai_attacklimit_descr: The AI's attack army is capped at its first attack size plus this value (game default 200). At the cap, the AI stops recruiting and sends no more main attacks. Very high values can reach the unit limit in long games, so no new peasants appear.
 ai_attacktarget: Override AI attack targets
 ai_attacktarget_descr: |
   You can override how all AI lords choose their attack targets.
@@ -48,12 +36,8 @@ ai_attacktarget_descr: |
 ai_attacktarget_nearest: Closest enemy
 ai_attacktarget_richest: Richest enemy
 ai_attacktarget_weakest: Weakest enemy
-ai_attackwave: More active AI attacking behaviour
-ai_attackwave_descr: |
-  In vanilla the AI only sends out a single soldier per wallpiece in an attack and the rest of the army wait until a wallsegment is free again if there are more troops than available walltile. 
-  this option will allow the AI to send multiple Units per wallsegment to take them down faster and will also have units attack buildings and towers which were previously ignored.
-  Additionally the AI will also send all its remaining attack troops to the enemy keep once the walls have been breached.
-  Adjust the percentage of troops attacking outside castle buildings before a breach happens below:
+ai_attackwave: More active AI attacks
+ai_attackwave_descr: Several attackers can share a wall section, and attackers also hit buildings and towers they used to ignore. After a breach, all remaining attackers go for the keep. The value is the percentage of attackers that hit buildings outside the castle before a breach.
 # we are adding a suboption here for army part split off to attack economy!
 ai_buywood: Buy additional wood
 ai_buywood_descr: |
@@ -88,9 +72,8 @@ ai_recruitinterval: Override and maximize recruitment speed
 ai_recruitinterval_descr: |
   Sets the recruitment interval of all AIs to the lowest value, recruiting as fast as the Vanilla Rat/Richard.
   NOTE: There is a more granular way to set individual recruitment speed for AIs AIC using the aiSwapper module.
-ai_recruitstate_initialtimer: Set AIs initial time until they recruit according to the AIC parameters
-ai_recruitstate_initialtimervalue_descr: |
-  Adjust the number of months for which the AI will exclusively recruit defence troops, unless its pool of defense units is full. In vanilla this period spans over 6 months.
+ai_recruitstate_initialtimer: Defence-only recruiting at start
+ai_recruitstate_initialtimervalue_descr: For this many months the AI recruits only defenders, unless its defender pool is full. The game default is 6 months.
 ai_tethers: Set ox tethers to a maximum of 10 per AI lord
 ai_tethers_descr: |
   Usually, the AI builds a new ox tether for every new quarry it constructs, even if it exceeds the usual limit of 10 ox tethers per lord. This can lead to a spam of ox tethers, reaching the housing limit for an AI lord causing no new peasants to spawn. With this setting you can disable the placement of that extra ox tether when a new quarry is built.
@@ -126,9 +109,8 @@ o_fast_placing_descr: |
 #o_fast_placing_common: |
 #  Just these common buildings: Killing pit, pitch ditch, woodcutter, good & bad things, mill, water pot, bakery, hovel
 #o_fast_placing_common_descr: ' '
-o_firecooldown: Adjust the fireproof period for buildings after extinguishment.
-o_firecooldown_descr: |
-  The amount of time during which extinguished buildings cannot catch fire again. In vanilla the duration is 2000 gameticks, which equals 2 1/2 months.
+o_firecooldown: Fireproof period after extinguishing
+o_firecooldown_descr: Extinguished buildings cannot catch fire again for this many game ticks. The game default is 2000 ticks, about two and a half months.
 o_fix_baker_disappear: Fix bakers despawning
 o_fix_baker_disappear_descr: |
   Bakers no longer disappear when they don't find flour at their targeted stockpile.
@@ -152,12 +134,7 @@ o_freetrader: Free trading post
 o_freetrader_descr: |
   This option makes the trading post cost no resources to prevent the AI from getting stuck due to not having enough resources to build the marketplace. In multiplayer games, this prevents the need to restart entirely or demolish buildings for wood when a trading post is forgotten.
 o_gamespeed: Extended game speed limits
-o_gamespeed_descr: |
-  Enable the change of the gamespeed as follows:
-  - From 10 to 90 in intervals of 5
-  - From 90 to 200 in intervals of 10
-  - From 200 to 1000 in intervals of 100
-  The new values are only available ingame via the +- keys, the slider in the ingame menu remains unchanged.
+o_gamespeed_descr: 'Adds game speeds from 10 to 1000: steps of 5 up to 90, steps of 10 up to 200 and steps of 100 above. Use the + and - keys in game; the speed slider in the game menu keeps its range.'
 o_healer: Apothecary worker now doubles as a healer
 o_healer_descr: |
   The healer of the apothecary building now actively seeks out injured soldiers, siege engines, civilians and animals to heal them. The nearest targets are treated first. With each healing animation about 1/3 of a spearman's health is recovered. The strolling through gardens and investigation of plague clouds is not replaced. 
@@ -230,14 +207,9 @@ u_fix_lord_animation_stuck_movement_descr: |
 #u_jestermoveto_assassin_descr: |
 # The jester visits your units on the battlefield to cheer them up. Now he wont visit your invisible assassins anymore, showing everyone where they are!
 u_laddermen: Increased armor of laddermen against ranged units
-u_laddermen_descr: |
-  - Laddermen die after 12 arrow hits instead of 5
-  - Laddermen die after 5 crossbow or slinger hits instead of 2
-  - Laddermen cost 20 gold instead of 4
+u_laddermen_descr: Laddermen die after 12 arrow hits instead of 5 and after 5 crossbow or sling hits instead of 2. They cost 20 gold instead of 4.
 u_spearmen: Increased armor of spearmen against ranged units
-u_spearmen_descr: |
-  - Spearmen only die after 5 arrow hits instead of 3
-  - Spearmen barely survive one crossbowbolt, instead of getting killed in one shot
+u_spearmen_descr: Spearmen die after 5 arrow hits instead of 3 and survive one crossbow bolt instead of dying to it.
 u_spearmen_run: Spearmen run by default instead of walking.
 u_spearmen_run_descr: |
   Makes spearmen run by default like slaves and macemen.
@@ -252,3 +224,31 @@ ui.black: black
 ui.purple: purple
 ui.lightblue: lightblue
 ui.green: green
+cat_ai_building_repair: Building placement and repair
+cat_attacks_raids: Attacks and raids
+cat_balance_files: Balance files and rules
+cat_building_farming: Building and farming
+cat_building_repair_qol: Building and repair
+cat_buildings_placement: Buildings and placement
+cat_castle_access: Castle access and defences
+cat_castle_defence: Castle defence
+cat_display_camera: Display and camera
+cat_economy_controls: Economy controls
+cat_economy_upkeep: Economy and upkeep
+cat_game_speed: Game speed
+cat_lobby_multiplayer: Lobby and multiplayer
+cat_production_supplies: Production and supplies
+cat_recruitment_defenders: Recruitment and defenders
+cat_siege_digging: Siege equipment and digging
+cat_siege_targeting: Siege and targeting
+cat_skirmish_setup: Skirmish setup
+cat_sound: Sound
+cat_trade_economy: Trade and economy
+cat_unit_controls: Unit controls
+cat_unit_orders: Unit orders and targeting
+cat_units_armour: Unit movement and armour
+cat_walls_ladders: Walls, stairs and ladders
+cat_worker_routes: Worker routes and deliveries
+cat_workers_healing: Workers and healing
+ai_addattack_absolute: Fixed increase (troops)
+ai_addattack_relative: Proportional increase (factor)

@@ -1,7 +1,7 @@
 meta:
   version: 1.0.0
 options:
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_economy_upkeep}}']
   name: ai_housing_group
   header: '{{ai_housing}}'
   text: '{{ai_housing_descr}}'
@@ -47,7 +47,7 @@ options:
       contents:
         value: false
         type: boolean
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_economy_upkeep}}']
   name: ai_resources_rebuy
   header: '{{ai_resources_rebuy}}'
   text: '{{ai_resources_rebuy_descr}}'
@@ -95,7 +95,7 @@ options:
         value:
           enabled: false
           sliderValue: 36
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_economy_upkeep}}']
   display: GroupBox
   name: ai_demolish_group
   header: '{{ai_demolish}}'
@@ -128,7 +128,7 @@ options:
       contents:
         value: false
         type: boolean 
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_ai_building_repair}}']
   name: ai_access
   header: '{{ai_access}}'
   text: '{{ai_access_descr}}'
@@ -137,11 +137,12 @@ options:
   contents:
     type: boolean
     value: false
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_attacks_raids}}']
   name: ai_addattack_ui_alt
   display: UCP2SliderChoice
   hasHeader: true
   header: '{{ai_addattack}}'
+  text: '{{ai_addattack_descr}}'
   url: ucp2-legacy.ai_addattack
   contents:
     value:
@@ -157,13 +158,13 @@ options:
       min: 0
       max: 250
       step: 1
-      text: '{{ai_addattack_descr}}'
+      text: '{{ai_addattack_absolute}}'
     - name: relative
       min: 0.0
       max: 3.0
       step: 0.1
-      text: '{{ai_addattack_alt_descr}}'
-- category: ['{{ai}}', '{{improvements}}']
+      text: '{{ai_addattack_relative}}'
+- category: ['{{ai}}', '{{improvements}}', '{{cat_recruitment_defenders}}']
   name: ai_attacklimit
   header: '{{ai_attacklimit}}'
   text: '{{ai_attacklimit_descr}}'
@@ -179,7 +180,7 @@ options:
     value:
       enabled: false
       sliderValue: 500
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_siege_targeting}}']
   name: ai_assaultswitch
   header: '{{ai_assaultswitch}}'
   text: '{{ai_assaultswitch_descr}}'
@@ -188,7 +189,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_attacks_raids}}']
   name: ai_attacktarget
   header: '{{ai_attacktarget}}'
   text: '{{ai_attacktarget_descr}}'
@@ -206,7 +207,7 @@ options:
     value:
       enabled: false
       choice: ''
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_attacks_raids}}']
   display: UCP2Slider
   text: '{{ai_attackwave_descr}}'
   header: '{{ai_attackwave}}'
@@ -220,7 +221,7 @@ options:
     value:
       enabled: false
       sliderValue: 7
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_production_supplies}}']
   name: ai_buywood
   header: '{{ai_buywood}}'
   text: '{{ai_buywood_descr}}'
@@ -229,7 +230,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_castle_defence}}']
   name: ai_defense
   header: '{{ai_defense}}'
   text: '{{ai_defense_descr}}'
@@ -238,7 +239,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_castle_defence}}']
   name: ai_fix_crusader_archers_pitch
   header: '{{ai_fix_crusader_archers_pitch}}'
   text: '{{ai_fix_crusader_archers_pitch_descr}}'
@@ -247,7 +248,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_castle_defence}}']
   name: ai_fix_laddermen_with_enclosed_keep
   header: '{{ai_fix_laddermen_with_enclosed_keep}}'
   text: '{{ai_fix_laddermen_with_enclosed_keep_descr}}'
@@ -256,7 +257,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_production_supplies}}']
   name: ai_nosleep
   header: '{{ai_nosleep}}'
   text: '{{ai_nosleep_descr}}'
@@ -265,7 +266,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_ai_building_repair}}']
   name: ai_rebuild
   header: '{{ai_rebuild}}'
   text: '{{ai_rebuild_descr}}'
@@ -274,7 +275,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_recruitment_defenders}}']
   name: ai_recruitinterval
   header: '{{ai_recruitinterval}}'
   text: '{{ai_recruitinterval_descr}}'
@@ -283,7 +284,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{improvements}}']
+- category: ['{{ai}}', '{{improvements}}', '{{cat_recruitment_defenders}}']
   name: ai_recruitstate_initialtimer
   header: '{{ai_recruitstate_initialtimer}}'
   text: '{{ai_recruitstate_initialtimervalue_descr}}'
@@ -298,7 +299,7 @@ options:
     value:
       enabled: false
       sliderValue: 0
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_production_supplies}}']
   name: ai_tethers
   header: '{{ai_tethers}}'
   text: '{{ai_tethers_descr}}'
@@ -307,7 +308,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{ai}}', '{{fixes}}']
+- category: ['{{ai}}', '{{fixes}}', '{{cat_siege_targeting}}']
   name: ai_towerengines
   header: '{{ai_towerengines}}'
   text: '{{ai_towerengines_descr}}'
@@ -316,7 +317,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_building_farming}}']
   name: fix_apple_orchard_build_size
   header: '{{fix_apple_orchard_build_size}}'
   text: '{{fix_apple_orchard_build_size_descr}}'
@@ -325,7 +326,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_economy_controls}}']
   name: o_armory_marketplace_weapon_order_fix
   header: '{{o_armory_marketplace_weapon_order_fix}}'
   text: '{{o_armory_marketplace_weapon_order_fix_descr}}'
@@ -334,7 +335,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_building_repair_qol}}']
   name: o_fast_placing
   header: '{{o_fast_placing}}'
   text: '{{o_fast_placing_descr}}'
@@ -343,7 +344,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_lobby_multiplayer}}']
   name: o_fix_map_sending
   header: '{{o_fix_map_sending}}'
   text: '{{o_fix_map_sending_descr}}'
@@ -352,7 +353,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_buildings_placement}}']
   name: o_fix_rapid_deletion_bug
   header: '{{o_fix_rapid_deletion_bug}}'
   text: '{{o_fix_rapid_deletion_bug_descr}}'
@@ -361,7 +362,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{misc}}']
+- category: ['{{bugfixes}}', '{{cat_siege_digging}}']
   name: o_change_siege_engine_spawn_position_catapult
   header: '{{o_change_siege_engine_spawn_position_catapult}}'
   text: '{{o_change_siege_engine_spawn_position_catapult_descr}}'
@@ -370,7 +371,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_game_speed}}']
   name: o_default_multiplayer_speed
   header: '{{o_default_multiplayer_speed}}'
   text: '{{o_default_multiplayer_speed_descr}}'
@@ -385,7 +386,7 @@ options:
     value:
       enabled: false
       sliderValue: 50
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_building_repair_qol}}']
   name: o_engineertent
   header: '{{o_engineertent}}'
   text: '{{o_engineertent_descr}}'
@@ -394,7 +395,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_building_farming}}']
   name: o_firecooldown
   header: '{{o_firecooldown}}'
   hasHeader: true
@@ -409,7 +410,7 @@ options:
     value:
       enabled: false
       sliderValue: 2000
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_worker_routes}}']
   name: o_fix_baker_disappear
   header: '{{o_fix_baker_disappear}}'
   text: '{{o_fix_baker_disappear_descr}}'
@@ -418,7 +419,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_worker_routes}}']
   name: o_fix_fletcher_bug
   header: '{{o_fix_fletcher_bug}}'
   text: '{{o_fix_fletcher_bug_descr}}'
@@ -427,7 +428,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_walls_ladders}}']
   name: o_fix_ladderclimb
   header: '{{o_fix_ladderclimb}}'
   text: '{{o_fix_ladderclimb_descr}}'
@@ -436,7 +437,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_siege_digging}}']
   name: o_fix_moat_digging_unit_disappearing
   header: '{{o_fix_moat_digging_unit_disappearing}}'
   text: '{{o_fix_moat_digging_unit_disappearing_descr}}'
@@ -445,7 +446,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_trade_economy}}']
   name: o_freetrader
   header: '{{o_freetrader}}'
   text: '{{o_freetrader_descr}}'
@@ -454,7 +455,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_game_speed}}']
   name: o_gamespeed
   header: '{{o_gamespeed}}'
   text: '{{o_gamespeed_descr}}'
@@ -463,7 +464,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_workers_healing}}']
   name: o_healer
   header: '{{o_healer}}'
   text: '{{o_healer_descr}}'
@@ -472,7 +473,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_unit_controls}}']
   name: o_increase_path_update_tick_rate
   header: '{{o_increase_path_update_tick_rate}}'
   text: '{{o_increase_path_update_tick_rate_descr}}'
@@ -481,7 +482,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_display_camera}}']
   name: o_keys
   header: '{{o_keys}}'
   text: '{{o_keys_descr}}'
@@ -490,7 +491,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{qol}}']
+- category: ['{{qol}}', '{{cat_building_repair_qol}}']
   name: o_moatvisibility
   header: '{{o_moatvisibility}}'
   text: '{{o_moatvisibility_descr}}'
@@ -499,7 +500,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_skirmish_setup}}']
   name: o_onlyai
   header: '{{o_onlyai}}'
   text: '{{o_onlyai_descr}}'
@@ -508,7 +509,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_skirmish_setup}}']
   name: o_override_identity_menu
   url: ucp2-legacy.o_override_identity_menu.enabled
   contents:
@@ -517,7 +518,7 @@ options:
   display: UCP2Switch
   header: '{{o_override_identity_menu}}'
   text: '{{o_override_identity_menu_descr}}'
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_skirmish_setup}}']
   name: o_playercolor
   header: '{{o_playercolor}}'
   text: '{{o_playercolor_descr}}'
@@ -545,7 +546,7 @@ options:
     value:
       enabled: false
       choice: 'red'
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_castle_access}}']
   name: o_responsivegates
   header: '{{o_responsivegates}}'
   text: '{{o_responsivegates_descr}}'
@@ -554,7 +555,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_sound}}']
   name: o_restore_arabian_engineer_speech
   header: '{{o_restore_arabian_engineer_speech}}'
   text: '{{o_restore_arabian_engineer_speech_descr}}'
@@ -563,7 +564,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_balance_files}}']
   display: GroupBox
   name: strongholdify
   header: '{{o_shfy}}'
@@ -603,7 +604,7 @@ options:
       contents:
         value: false
         type: boolean
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_display_camera}}']
   name: o_stop_player_keep_rotation
   header: '{{o_stop_player_keep_rotation}}'
   text: '{{o_stop_player_keep_rotation_descr}}'
@@ -612,7 +613,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{misc}}']
+- category: ['{{qol}}', '{{cat_display_camera}}']
   name: o_xtreme
   header: '{{o_xtreme}}'
   display: UCP2Switch
@@ -620,7 +621,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_units_armour}}']
   name: u_arabwall
   header: '{{u_arabwall}}'
   text: '{{u_arabwall_descr}}'
@@ -629,7 +630,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_units_armour}}']
   name: u_arabxbow
   header: '{{u_arabxbow}}'
   text: '{{u_arabxbow_descr}}'
@@ -638,7 +639,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_unit_orders}}']
   name: u_fireballistafix
   header: '{{u_fireballistafix}}'
   display: UCP2Switch
@@ -646,7 +647,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_worker_routes}}']
   name: u_fix_applefarm_blocking
   header: '{{u_fix_applefarm_blocking}}'
   text: '{{u_fix_applefarm_blocking_descr}}'
@@ -655,7 +656,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_unit_orders}}']
   name: u_fix_lord_animation_stuck_movement
   header: '{{u_fix_lord_animation_stuck_movement}}'
   text: '{{u_fix_lord_animation_stuck_movement_descr}}'
@@ -664,7 +665,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_units_armour}}']
   name: u_laddermen
   header: '{{u_laddermen}}'
   text: '{{u_laddermen_descr}}'
@@ -673,7 +674,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_units_armour}}']
   name: u_spearmen
   header: '{{u_spearmen}}'
   text: '{{u_spearmen_descr}}'
@@ -682,7 +683,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{balance_changes}}']
+- category: ['{{balance_changes}}', '{{cat_units_armour}}']
   name: u_spearmen_run
   header: '{{u_spearmen_run}}'
   text: '{{u_spearmen_run_descr}}'
@@ -691,7 +692,7 @@ options:
   contents:
     value: false
     type: boolean
-- category: ['{{bugfixes}}']
+- category: ['{{bugfixes}}', '{{cat_worker_routes}}']
   name: u_tanner_fix
   header: '{{u_tanner_fix}}'
   text: '{{u_tanner_fix_descr}}'

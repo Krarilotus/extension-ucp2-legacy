@@ -8,14 +8,10 @@ misc: 杂项
 qol: 便利性改进
 ai_housing: AI建造民房更加智能
 ai_housing_descr: 让 AI 领主更合理地管理住房：调整停止建造新住房的条件，并防止 AI 拆除住房。这通常能让 AI 在游戏初期更快扩张，并更快获得新工人。
-ai_build_housing: 调整供新农民入住的空余住房
-ai_build_housing_descr: |-
-  根据可供新农民入住的剩余空位，决定 AI 何时停止建造住房。原版数值为 0，因此 AI 只会在所有住房住满后建造新住房。
-  此选项也会防止 AI 拆除多余住房。
-ai_campfire_housing: 调整篝火旁空闲农民的容纳上限
-ai_campfire_housing_descr: |-
-  设置 AI 篝火旁农民的最大数量，达到该数量后 AI 将停止建造新住房。
-  此选项也会防止 AI 拆除多余住房。
+ai_build_housing: 空余住房
+ai_build_housing_descr: 只要 AI 仍有这么多空余住房，就不再建造房屋。原版中该值为 0：所有房屋住满后才建造新房。AI 也不再拆除多余的房屋。
+ai_campfire_housing: 篝火旁的空闲农民
+ai_campfire_housing_descr: 当 AI 篝火旁等待的农民达到这个数量时，AI 停止建造房屋。AI 也不再拆除多余的房屋。
 ai_delete_housing: 此选项仅防止 AI 拆除多余住房。
 ai_demolish: 停用ai拆毁以下类型建筑来获取资金
 ai_demolish_descr: AI 感到压力时，会拆除经济或防御建筑，快速筹钱招募部队。有时这一行为似乎没有明显原因，而且拆除这些建筑往往不是好策略。下列为筹钱而拆除建筑的行为可以关闭。
@@ -24,19 +20,12 @@ ai_demolish_trapped: 无法到达的建筑
 ai_demolish_walls: 防御工事
 ai_access: 不拆除无通路建筑
 ai_access_descr: ai会反复建造又拆除无通路但需要通路的建筑，打开此选项可以避免此问题。
-ai_addattack: 调整ai每波进攻额外增加的兵力
-ai_addattack_descr: 在原版，ai每波进攻都会额外增加5的兵力，这个同时生效于所有ai的数值可以在此处改变。
-ai_addattack_alt_descr: |-
-  或者，每波额外增加的兵力可以和ai初次进攻的兵力有关，对于不同ai来说，初次进攻兵力可以是不同的，因此这个选项可以使不同ai的进攻士兵增速不同。
-  举例: 倍率 = 0.5
-  苏丹从第一波开始的进攻士兵数量 = 10, 15, 20, 25, ...
-  萨拉丁从第一波开始的进攻士兵数量 = 50, 75, 100, 125, ...
+ai_addattack: 每波进攻的兵力增长
+ai_addattack_descr: 设置 AI 进攻部队在每次主要进攻后增加多少。原版固定增加 5 名士兵。按比例增长则改为以每位领主首次进攻的兵力为基数：倍率为 0.5 时，10 人的部队每波增加 5 人。
 ai_assaultswitch: 进攻时不改变目标
 ai_assaultswitch_descr: 当ai进攻时，如果目标发生改变，将会改变已派出部队的目标，比如ai目标若是最弱的敌人，当ai已派出进攻部队时，如果最弱的敌人改变了，将会改变进攻部队的路径转而攻击新目标。打开这个选项可以防止这种现象的发生。已派出的部队不会中途改变目标。
-ai_attacklimit: 调整ai的进攻部队数量限制
-ai_attacklimit_descr: |-
-  AI 主攻部队上限为首次进攻兵力加上此值（原版为 200）。达到上限后，AI 停止招募并不再发动主攻。
-  注意：数值过高时，长局可能达到全局单位上限，导致新农民无法出现。
+ai_attacklimit: 进攻部队上限
+ai_attacklimit_descr: AI 的进攻部队上限为首次进攻的兵力加上此值（原版为 200）。达到上限后，AI 停止招募并不再发动主要进攻。数值过高时，长时间游戏可能达到单位上限，导致不再出现新农民。
 ai_attacktarget: 设置ai的目标敌人
 ai_attacktarget_descr: |-
   可以覆盖所有 AI 领主选择攻击目标的方式。
@@ -44,8 +33,8 @@ ai_attacktarget_descr: |-
 ai_attacktarget_nearest: 最近的敌人
 ai_attacktarget_richest: 最富有的敌人
 ai_attacktarget_weakest: 最弱的敌人
-ai_attackwave: 提升ai的进攻
-ai_attackwave_descr: 原版进攻时每段城墙只派一名士兵，其余部队等待空位。启用后，多名士兵可同时攻击同一段城墙以更快破墙，也会攻击原先忽略的建筑和塔楼。城墙出现缺口后，所有剩余进攻部队会攻向敌方主堡。下方可设置破墙前攻击城堡外建筑的部队比例。
+ai_attackwave: 更积极的 AI 进攻
+ai_attackwave_descr: 多名进攻者可以共用一段城墙，并且会攻击以前忽略的建筑和塔楼。城防被突破后，剩余进攻者全部冲向城堡主楼。该值是在突破前攻击城堡外建筑的进攻者百分比。
 ai_buywood: 购买足够木头
 ai_buywood_descr: ai购买木头用于建筑时，将会购买2根额外的木头，防止刚购买的木头被工人拿走使得木头不足以建造目标建筑。
 ai_defense: 修复ai不会补充防守兵种
@@ -65,8 +54,8 @@ ai_rebuild: 增强ai修复和建筑能力
 ai_rebuild_descr: 打开后，ai将会在废墟中重建塔楼，修复微小损坏的城墙。工程师协会，隧道工协会，油锅被摧毁后，如果后半截仍然存在，打开后ai将可以正确重建。采石场被摧毁后，如果存放石头点仍然存在，打开后ai可以无视存放石头点放置建筑。
 ai_recruitinterval: 加快所有ai的训练士兵速度
 ai_recruitinterval_descr: 将所有ai的训练时间间隔降低至最低(老鼠和狮心王的程度)
-ai_recruitstate_initialtimer: AI在初期阶段只招募防御士兵
-ai_recruitstate_initialtimervalue_descr: 设置 AI 在游戏开始后仅招募防御部队的月数（除非防御部队已满编）。原版为 6 个月。
+ai_recruitstate_initialtimer: 开局只招募守军
+ai_recruitstate_initialtimervalue_descr: 在这些月份内，除非守军已满，AI 只招募守军。原版为 6 个月。
 ai_tethers: 将每位 AI 领主的牛栏上限设为 10 个
 ai_tethers_descr: 通常，AI 每建造一座新采石场都会新建一个牛栏，即使已超过每位领主通常 10 个牛栏的上限。这会导致牛栏泛滥并触及 AI 领主的人口上限，从而无法刷新新农民。启用此选项可禁止在新建采石场时放置这个额外的牛栏。
 ai_towerengines: 提高 AI 塔楼攻城器械上限
@@ -87,8 +76,8 @@ o_fast_placing: 连续放置常用建筑
 o_fast_placing_descr: |-
   按住鼠标左键可连续放置以下建筑：
   陷阱坑、伐木屋、正面和负面声望设施、磨坊、水井、面包房和住房。
-o_firecooldown: 调整刚灭火建筑的免疫火灾时间
-o_firecooldown_descr: 灭火后的建筑无法再次起火的持续时间。原版为 2000 游戏刻，相当于 2 个半月。
+o_firecooldown: 灭火后的防火期
+o_firecooldown_descr: 被扑灭的建筑在这么多游戏刻内不会再次着火。原版为 2000 刻，约两个半月。
 o_fix_baker_disappear: 修复面包工人消失
 o_fix_baker_disappear_descr: 当面包工人到达储存区却没有面粉时，不再会消失。
 o_fix_fletcher_bug: 修复弓弩工人的路线
@@ -104,12 +93,7 @@ o_fix_rapid_deletion_bug_descr: 即使用连点器快速拆除建筑，同一座
 o_freetrader: 免费市场
 o_freetrader_descr: 有时ai的市场被拆除且没有木头时，ai将会彻底瘫痪。使市场免费可以避免此问题。
 o_gamespeed: 拓宽游戏速度限制
-o_gamespeed_descr: |-
-  游戏速度的限制更改为如下所示:
-   - 在10到90之间以5为间隔
-   - 在90到200之间以10为间隔
-   - 在200到1000之间以100为间隔
-  新的游戏速度范围仅可通过键盘上的+ -号来改变，菜单中的游戏速度调整不到新的范围。
+o_gamespeed_descr: 增加 10 到 1000 的游戏速度：90 以下每档 5，200 以下每档 10，以上每档 100。游戏中用 + 和 - 键调整；游戏菜单中的速度滑块保持原有范围。
 o_healer: 医生会治愈伤员
 o_healer_descr: 药房的医生现在会主动寻找并治疗受伤的士兵、攻城器械、平民和动物，优先治疗最近的目标。每次治疗动画约恢复长矛兵生命值的 1/3。游览花园和查看瘟疫云雾的行为不会改变，仅在附近仍有受伤目标时跳过城堡内巡游。
 o_increase_path_update_tick_rate: 寻路检测频率增加
@@ -154,14 +138,9 @@ u_fix_applefarm_blocking_descr: 当农场的左上方被建筑堵住时，将不
 u_fix_lord_animation_stuck_movement: 修正领主摧毁建筑物后的人物动画
 u_fix_lord_animation_stuck_movement_descr: 修正了领主的姿势，当领主停止移动或者摧毁一个建筑物后，他将会站立，而不是被卡在地上。
 u_laddermen: 增强云梯兵对于箭矢的抗性
-u_laddermen_descr: |-
-  - 云梯兵被弓箭命中 12 次才会阵亡（原版为 5 次）
-  - 云梯兵被弩箭或投石兵的石弹命中 5 次才会阵亡（原版为 2 次）
-  - 云梯兵费用由 4 金币提高至 20 金币
+u_laddermen_descr: 云梯兵被弓箭命中 12 次才会阵亡（原版 5 次），被弩箭或投石命中 5 次才会阵亡（原版 2 次）。费用为 20 金币（原版 4 金币）。
 u_spearmen: 增强长矛手抵抗箭矢的能力
-u_spearmen_descr: |2-
-   - 长矛手在中3发箭后死亡改为5发箭后死亡，
-   - 长矛手承受1发弩箭后还可以刚好存活。
+u_spearmen_descr: 长矛手被弓箭命中 5 次才会阵亡（原版 3 次），并能承受一发弩箭而不阵亡。
 u_spearmen_run: 矛兵默认为奔跑状态而不是步行
 u_spearmen_run_descr: 矛兵在默认状态下将使用奔跑作为移动方式，而不是步行。
 u_tanner_fix: 修复所有皮革工人获取同一头牛
@@ -174,3 +153,31 @@ ui.black: 黑色
 ui.purple: 紫色
 ui.lightblue: 浅蓝色
 ui.green: 绿色
+cat_ai_building_repair: 建筑放置与修复
+cat_attacks_raids: 进攻与突袭
+cat_balance_files: 平衡文件与规则
+cat_building_farming: 建造与农业
+cat_building_repair_qol: 建造与修复
+cat_buildings_placement: 建筑与放置
+cat_castle_access: 城堡通行与防御工事
+cat_castle_defence: 城堡防御
+cat_display_camera: 显示与镜头
+cat_economy_controls: 经济操控
+cat_economy_upkeep: 经济与维护
+cat_game_speed: 游戏速度
+cat_lobby_multiplayer: 大厅与多人游戏
+cat_production_supplies: 生产与补给
+cat_recruitment_defenders: 招募与守军
+cat_siege_digging: 攻城器械与挖掘
+cat_siege_targeting: 攻城与目标
+cat_skirmish_setup: 遭遇战设置
+cat_sound: 声音
+cat_trade_economy: 贸易与经济
+cat_unit_controls: 部队操控
+cat_unit_orders: 部队指令与目标
+cat_units_armour: 部队移动与护甲
+cat_walls_ladders: 城墙、楼梯与云梯
+cat_worker_routes: 工人路线与运送
+cat_workers_healing: 工人与治疗
+ai_addattack_absolute: 固定增长（士兵）
+ai_addattack_relative: 按比例增长（倍率）

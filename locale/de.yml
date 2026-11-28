@@ -8,14 +8,10 @@ misc: Sonstiges
 qol: Komfort
 ai_housing: Intelligenteres Errichten und Abreißen von Häusern
 ai_housing_descr: 'Lässt KI-Fürsten ihre Wohnhäuser sinnvoller verwalten: Die Kriterien zum Beenden des Hausbaus lassen sich anpassen, und das Abreißen von Wohnhäusern wird verhindert. Dadurch können die KIs zu Spielbeginn meist schneller wachsen und neue Arbeiter erhalten.'
-ai_build_housing: Freien Wohnraum für neue Bauern anpassen
-ai_build_housing_descr: |-
-  Legt anhand der noch freien Plätze für neue Bauern fest, wann KIs keine weiteren Häuser bauen. Im Originalspiel ist dieser Wert 0: Neue Häuser werden erst gebaut, wenn alle vorhandenen bewohnt sind.
-  Diese Option verhindert außerdem, dass KIs ihre zusätzlichen Häuser abreißen.
-ai_campfire_housing: Platz für untätige Bauern am Lagerfeuer anpassen
-ai_campfire_housing_descr: |-
-  Legt die maximale Anzahl von Bauern am Lagerfeuer einer KI fest, ab der sie keine weiteren Häuser baut.
-  Diese Option verhindert außerdem, dass KIs ihre zusätzlichen Häuser abreißen.
+ai_build_housing: Freier Wohnraum
+ai_build_housing_descr: 'Die KI baut keine Häuser mehr, solange sie so viel freien Wohnraum hat. Im Originalspiel ist der Wert 0: Sie baut erst, wenn alle Häuser voll sind. Die KI reißt außerdem keine überzähligen Häuser mehr ab.'
+ai_campfire_housing: Wartende Bauern am Lagerfeuer
+ai_campfire_housing_descr: Die KI baut keine Häuser mehr, sobald so viele Bauern an ihrem Lagerfeuer warten. Die KI reißt außerdem keine überzähligen Häuser mehr ab.
 ai_delete_housing: Diese Option verhindert ausschließlich, dass KIs ihre zusätzlichen Häuser abreißen.
 ai_demolish: Einreißen für Geld der KI-Lords deaktivieren
 ai_demolish_descr: Fühlen sich KIs bedrängt, reißen sie Wirtschafts- oder Befestigungsgebäude ab, um schnell Geld für Truppen zu erhalten. Dies geschieht manchmal ohne erkennbaren Grund und ist häufig eine schlechte Strategie. Die folgenden Arten des Gebäudeabrisses zur Geldbeschaffung können deaktiviert werden.
@@ -24,19 +20,12 @@ ai_demolish_trapped: Falls eingeschlossen
 ai_demolish_walls: Befestigungsanlagen
 ai_access: Kein Abreißen von unzugänglichen Gebäuden
 ai_access_descr: Verhindert, dass die KI Gebäude abreißt zu denen es keinen Zuweg gibt. Damit soll der Bug verhindert werden, bei dem manche KIs in ihren Burgen andauernd Gebäude abreißen und wieder aufbauen zu denen es keinen Weg gibt.
-ai_addattack: Erhöhung der Rate von zusätzlichen Angriffstruppen
-ai_addattack_descr: In Vanilla wird nach jedem Angriff die Truppenzahl für den nächsten Angriff durchschnittlich um 5 Einheiten erhöht. Dieser Wert ist für alle KI-Lords gleich und kann hier geändert werden.
-ai_addattack_alt_descr: |-
-  Alternativ kann hier die hinzukommende Truppenanzahl von der Truppenstärke des ersten Angriffs abhängig gemacht werden. Da jede KI unterschiedliche Anzahlen für den Erstangriff hat, werden somit auch folgende Angriffe skalieren, anstatt für jede KI gleich anzusteigen.
-  Beispiel: Skalierungsfaktor = 0,5
-  Sultans Angriffszahlen = 10, 15, 20, 25, ...
-  Saladins Angriffszahlen = 50, 75, 100, 125, ...
+ai_addattack: Heerzuwachs pro Angriffswelle
+ai_addattack_descr: 'Legt fest, wie stark das Angriffsheer der KI mit jedem Hauptangriff wächst. Im Originalspiel sind es feste 5 Truppen. Der anteilige Zuwachs vervielfacht stattdessen das erste Angriffsheer jedes Lords: Bei 0,5 wächst ein Heer von 10 um 5 pro Welle.'
 ai_assaultswitch: Kein KI-Angriffszielwechsel während Belagerung
 ai_assaultswitch_descr: KI-Lords, die den reichsten oder schwächsten Gegner angreifen, behalten ihr Ziel während der Belagerung bei. Vor Angriffsbeginn können sie es beim Sammeln noch wechseln.
-ai_attacklimit: Erhöhung des Angriffstruppenlimits der KIs
-ai_attacklimit_descr: |-
-  Die Obergrenze für die Hauptarmee der KI ist die Stärke ihres ersten Angriffs plus dieser Wert (im Original: 200). Am Limit stellt die KI Rekrutierung und Hauptangriffe ein.
-  HINWEIS: Sehr hohe Werte können in längeren Partien das globale Einheitenlimit erreichen, sodass keine neuen Bauern mehr erscheinen.
+ai_attacklimit: Grenze des Angriffsheers
+ai_attacklimit_descr: Das Angriffsheer der KI ist auf die Stärke ihres ersten Angriffs plus diesen Wert begrenzt (im Original 200). An der Grenze stellt die KI Rekrutierung und Hauptangriffe ein. Sehr hohe Werte können in langen Partien das Einheitenlimit erreichen, sodass keine neuen Bauern mehr erscheinen.
 ai_attacktarget: AI-Angriffsziel einstellen
 ai_attacktarget_descr: |-
   Überschreibt, wie alle KI-Fürsten ihre Angriffsziele auswählen.
@@ -44,11 +33,8 @@ ai_attacktarget_descr: |-
 ai_attacktarget_nearest: Nahegelegenster Gegner
 ai_attacktarget_richest: Reichster Gegner
 ai_attacktarget_weakest: Schwächster Gegner
-ai_attackwave: Angriffswellen verbessern
-ai_attackwave_descr: |-
-  Im Originalspiel schickt die KI pro Mauerstück nur einen Soldaten; die übrigen Truppen warten, bis ein Platz frei wird.
-  Mit dieser Option greifen mehrere Einheiten dasselbe Mauerstück an und attackieren auch zuvor ignorierte Gebäude und Türme. Sobald eine Bresche offen ist, schickt die KI alle übrigen Angriffstruppen zum gegnerischen Bergfried.
-  Unten stellst du ein, welcher Anteil der Truppen vor einer Bresche Gebäude außerhalb der Burg angreift:
+ai_attackwave: Aktivere KI-Angriffe
+ai_attackwave_descr: Mehrere Angreifer können sich ein Mauerstück teilen und greifen auch Gebäude und Türme an, die sie bisher ignoriert haben. Nach einem Durchbruch ziehen alle übrigen Angreifer zum Bergfried. Der Wert ist der Anteil der Angreifer in Prozent, die vor einem Durchbruch Gebäude außerhalb der Burg angreifen.
 ai_buywood: Genügend Holz kaufen
 ai_buywood_descr: Damit Bogenmacher etc. nicht ständig gekauftes Bauholz wegschnappen, kauft die KI mit dieser Einstellung immer 2 Holz mehr als nötig für Gebäude.
 ai_defense: Verstärkung der Burgverteidigung fixen
@@ -68,8 +54,8 @@ ai_rebuild: Verbessertes KI-Reparieren
 ai_rebuild_descr: Mit dieser Einstellung reparieren KI-Lords auch Turmruinen, leicht angeschlagene Mauern, sowie Baumeister-, Tunnelgilden und Ölkessel bei denen der Sammelplatz übergeblieben ist. Weiterhin kann die KI nun auch die Sammelstelle von Steinbrüchen überbauen.
 ai_recruitinterval: Erhöhtes Rekrutierungstempo
 ai_recruitinterval_descr: Setzt das Rekrutierungsintervall aller KIs auf den niedrigsten Wert. (Ratte/Richard-Niveau)
-ai_recruitstate_initialtimer: Setzt den Zeitpunkt, ab dem KIs anhand der AIC rekrutieren
-ai_recruitstate_initialtimervalue_descr: Anzahl an Monaten, ab der die KI anhand der in der AIC festgelegten Rekrutierungswahrscheinlichkeiten rekrutiert. Bis dahin rekrutiert sie ausschließlich Defensivtruppen bis diese vollständig sind und daraufhin Angriffstruppen.
+ai_recruitstate_initialtimer: Anfangs nur Verteidiger rekrutieren
+ai_recruitstate_initialtimervalue_descr: So viele Monate rekrutiert die KI nur Verteidiger, außer ihr Vorrat an Verteidigern ist voll. Im Originalspiel sind es 6 Monate.
 ai_tethers: Ochsenjoche auf maximal 10 pro KI-Lord begrenzen
 ai_tethers_descr: Normalerweise baut die KI für jeden neuen Steinbruch ein weiteres Ochsenjoch, selbst wenn das übliche Limit von 10 Ochsenjochen pro Lord überschritten wird. Dadurch können zu viele Ochsenjoche entstehen, das Bevölkerungslimit des KI-Lords erreicht werden und keine neuen Bauern mehr erscheinen. Mit dieser Einstellung lässt sich das Platzieren dieses zusätzlichen Ochsenjochs beim Bau eines neuen Steinbruchs deaktivieren.
 ai_towerengines: Limit für Belagerungsgeräte auf KI-Türmen erhöhen
@@ -90,8 +76,8 @@ o_fast_placing: Fast placing
 o_fast_placing_descr: |-
   Bei gedrückter linker Maustaste werden folgende Gebäude fortlaufend platziert:
   Mördergruben, Holzfällerhütten, gute und schlechte Dinge, Mühlen, Wassertröge, Bäckereien und Wohnhäuser.
-o_firecooldown: Feuerfeste Zeit gelöschter Gebäude anpassen
-o_firecooldown_descr: Die Zeitspanne, in der gelöschte Gebäude nicht erneut Feuer fangen können. Im Originalspiel beträgt die Dauer 2000 Spiel-Ticks, was zweieinhalb Monaten entspricht.
+o_firecooldown: Feuerschutz nach dem Löschen
+o_firecooldown_descr: Gelöschte Gebäude können so viele Spiel-Ticks lang nicht erneut Feuer fangen. Im Originalspiel sind es 2000 Ticks, etwa zweieinhalb Monate.
 o_fix_baker_disappear: Behebt das Verschwinden von Bäckern
 o_fix_baker_disappear_descr: Behebt den Fehler, der Bäcker verschwinden ließ, wenn sie kein Mehl am angestrebten Platz im Vorratslager vorfinden konnten.
 o_fix_fletcher_bug: Entfernt den Extraweg des Pfeilmachers zur Werkstatt
@@ -107,12 +93,7 @@ o_fix_rapid_deletion_bug_descr: Deleting buildings with a fast auto clicker no l
 o_freetrader: Kostenloser Marktplatz
 o_freetrader_descr: Macht den Bau des Marktplatzes kostenlos, damit die KI sich ohne Rohstoffe für einen Marktplatz nicht selbst blockiert. Im Mehrspielermodus erspart das einen Neustart oder das Abreißen von Gebäuden für Holz, wenn der Marktplatz vergessen wurde.
 o_gamespeed: Erweiterte Spielgeschwindigkeitsgrenzen
-o_gamespeed_descr: |-
-  Die Spielgeschwindigkeit kann nun wie folgt geändert werden:
-   - Von 10 bis 90 in 5er Schritten
-   - Von 90 bis 200 in 10er Schritten
-   - Von 200 bis 1000 in 100er Schritten
-  Die neuen Werte sind nur im Spiel über die +- Tasten erreichbar, der Regler im Spielmenü bleibt ungeändert.
+o_gamespeed_descr: 'Fügt Spielgeschwindigkeiten von 10 bis 1000 hinzu: in 5er-Schritten bis 90, in 10er-Schritten bis 200 und darüber in 100er-Schritten. Sie werden im Spiel mit den Tasten + und - eingestellt; der Regler im Spielmenü behält seinen Bereich.'
 o_healer: Heiler verarztet Verwundete
 o_healer_descr: Der Heiler des Apothekengebäudes sucht nun verletzte Soldaten, Belagerungsgeräte, Zivilisten und Tiere auf und heilt sie. Nahe Ziele werden dabei bevorzugt. Mit jeder Heilungsanimation wird etwa 1/3 des Lebens eines Lanzenträgers geheilt. Das Schlendern durch die Gärten und Aufsuchen von Pestwolken bleibt erhalten. Nur das Schlendern durch die Burg wird ausgelassen, bis keine Verwundeten mehr in der Nähe sind.
 o_increase_path_update_tick_rate: Suche öfter nach verfügbaren Wegen
@@ -156,14 +137,9 @@ u_fix_applefarm_blocking_descr: Apfelfarmer werden nicht länger inaktiv, wenn d
 u_fix_lord_animation_stuck_movement: Setzt die Lordanimation nach Zerstörung von Gebäuden zurück
 u_fix_lord_animation_stuck_movement_descr: Der Lord wechselt mit dieser Änderung nach dem Zerstören eines Gebäudes in seine Ausgangsposition. Bisher blieb er in der Zerstöranimation stecken.
 u_laddermen: Erhöhter Schutz für Leiterträger gegen Fernkämpfer
-u_laddermen_descr: |2-
-   - Leiterträger sterben erst nach 12 Pfeiltreffern statt 5
-   - Leiterträger sterben erst nach 5 Armbrust- oder Schleudertreffern statt 2
-   - Leiterträger kosten 20 Gold statt 4
+u_laddermen_descr: Leiterträger sterben erst nach 12 statt 5 Pfeiltreffern und nach 5 statt 2 Armbrust- oder Schleudertreffern. Sie kosten 20 statt 4 Gold.
 u_spearmen: Erhöhter Schutz von Lanzenträger gegen Fernkämpfer
-u_spearmen_descr: |2-
-   - Lanzenträger sterben erst nach 5 Pfeiltreffern statt 3
-   - Lanzenträger überleben knapp einen Armbrusttreffer
+u_spearmen_descr: Lanzenträger sterben erst nach 5 statt 3 Pfeiltreffern und überleben knapp einen Armbrustbolzen.
 u_spearmen_run: Speerträger rennen standardmäßig
 u_spearmen_run_descr: Speerträger rennen standardmäßig so schnell wie Sklaven und Streitkolbenkämpfer.
 u_tanner_fix: Gerberinnen holen sich unterschiedliche Kühe
@@ -176,3 +152,31 @@ ui.black: Schwarz
 ui.purple: Violett
 ui.lightblue: Hellblau
 ui.green: Grün
+cat_ai_building_repair: Bauplatzierung und Reparatur
+cat_attacks_raids: Angriffe und Überfälle
+cat_balance_files: Balance-Dateien und Regeln
+cat_building_farming: Bauen und Landwirtschaft
+cat_building_repair_qol: Bauen und Reparieren
+cat_buildings_placement: Gebäude und Platzierung
+cat_castle_access: Burgzugang und Verteidigungsanlagen
+cat_castle_defence: Burgverteidigung
+cat_display_camera: Anzeige und Kamera
+cat_economy_controls: Wirtschaftssteuerung
+cat_economy_upkeep: Wirtschaft und Instandhaltung
+cat_game_speed: Spielgeschwindigkeit
+cat_lobby_multiplayer: Lobby und Mehrspieler
+cat_production_supplies: Produktion und Nachschub
+cat_recruitment_defenders: Rekrutierung und Verteidiger
+cat_siege_digging: Belagerungsgerät und Graben
+cat_siege_targeting: Belagerung und Zielwahl
+cat_skirmish_setup: Gefechtseinstellungen
+cat_sound: Ton
+cat_trade_economy: Handel und Wirtschaft
+cat_unit_controls: Truppensteuerung
+cat_unit_orders: Truppenbefehle und Zielwahl
+cat_units_armour: Truppenbewegung und Rüstung
+cat_walls_ladders: Mauern, Treppen und Leitern
+cat_worker_routes: Arbeiterwege und Lieferungen
+cat_workers_healing: Arbeiter und Heilung
+ai_addattack_absolute: Fester Zuwachs (Truppen)
+ai_addattack_relative: Anteiliger Zuwachs (Faktor)
