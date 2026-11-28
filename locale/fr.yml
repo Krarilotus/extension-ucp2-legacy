@@ -99,7 +99,7 @@ o_fix_rapid_deletion_bug_descr: La suppression de bâtiments à l'aide d'un auto
 o_freetrader: Marché (bâtiment) gratuit
 o_freetrader_descr: Cette option fait en sorte que le marché ne coûte aucune ressource afin d'éviter que l'IA ne se retrouve bloquée parce qu'elle n'a pas assez de ressources pour le construire. Dans les parties multijoueur, cela évite de devoir redémarrer complètement ou de démolir des bâtiments pour obtenir du bois lorsqu'un comptoir commercial est oublié.
 o_gamespeed: Extension des limites de vitesse du jeu
-o_gamespeed_descr: 'Ajoute des vitesses de jeu de 10 à 1000 : par pas de 5 jusqu''à 90, de 10 jusqu''à 200, puis de 100. Utilisez les touches + et - en jeu ; le curseur de vitesse du menu garde sa plage.'
+o_gamespeed_descr: 'Étend la plage de vitesse du jeu de 10 à 1100. Utilisez les touches + et - en jeu. Le curseur de vitesse du menu du jeu conserve sa plage d’origine.'
 o_healer: L'apothicaire peut désormais faire office de guérisseur.
 o_healer_descr: "Le soigneur du bâtiment de l'apothicaire recherche désormais activement les soldats, les engins de siège, les civils et les animaux blessés pour les soigner. Les cibles les plus proches sont traitées en premier. Chaque animation de guérison permet de récupérer environ 1/3 de la santé d'un lancier. La promenade dans les jardins et la recherche des nuages de peste ne sont pas remplacées. \nSeule la promenade dans le château est sautée jusqu'à ce qu'il n'y ait plus de cibles blessées dans la zone."
 o_increase_path_update_tick_rate: Vérifier plus souvent les chemins disponibles

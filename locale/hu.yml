@@ -93,7 +93,7 @@ o_fix_rapid_deletion_bug_descr: Deleting buildings with a fast auto clicker no l
 o_freetrader: Ingyen piac
 o_freetrader_descr: Mivel néha az MI magának add sakk-mattot, ha nincs elég fája és a piacát lerombolták. Itt tudod beállítani hogy a piac építése ingyenes legyen.
 o_gamespeed: Bővített játéksebesség limit
-o_gamespeed_descr: 'Játéksebességeket ad hozzá 10 és 1000 között: 90-ig 5-ös, 200-ig 10-es, felette 100-as lépésekben. Játék közben a + és - billentyűkkel állíthatók; a játékmenü csúszkája megtartja a tartományát.'
+o_gamespeed_descr: 'A játék sebességtartományát 10 és 1100 közé bővíti. A sebesség játék közben a + és - billentyűkkel állítható. A játékmenü sebességcsúszkája megtartja az eredeti tartományát.'
 o_healer: A gyógyító ellátja a sérülteket
 o_healer_descr: A gyógyszertár gyógyítója mostantól megkeresi a sérült harcosokat, civileket, állatokat és meggyógyítja őket. A hozzá legközelebb lévő célpontokat gyógyítja először. Minden gyógyító animációval kb. egy lándzsás 1/3 életerejét állítja helyre. A kertekben való mászkálás és a pestisfelhő felkeresése ez által nem lesz lecserélve! Csak a várban való mászkálása lesz kihagyva, ha van sebesült a hatótávolságán belül.
 o_increase_path_update_tick_rate: Elérhető útvonalak gyakoribb ellenőrzése

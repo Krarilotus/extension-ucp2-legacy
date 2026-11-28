@@ -93,7 +93,7 @@ o_fix_rapid_deletion_bug_descr: Deleting buildings with a fast auto clicker no l
 o_freetrader: Kostenloser Marktplatz
 o_freetrader_descr: Macht den Bau des Marktplatzes kostenlos, damit die KI sich ohne Rohstoffe für einen Marktplatz nicht selbst blockiert. Im Mehrspielermodus erspart das einen Neustart oder das Abreißen von Gebäuden für Holz, wenn der Marktplatz vergessen wurde.
 o_gamespeed: Erweiterte Spielgeschwindigkeitsgrenzen
-o_gamespeed_descr: 'Fügt Spielgeschwindigkeiten von 10 bis 1000 hinzu: in 5er-Schritten bis 90, in 10er-Schritten bis 200 und darüber in 100er-Schritten. Sie werden im Spiel mit den Tasten + und - eingestellt; der Regler im Spielmenü behält seinen Bereich.'
+o_gamespeed_descr: 'Erweitert den Spielgeschwindigkeitsbereich auf 10 bis 1100. Im Spiel lässt sich die Geschwindigkeit mit den Tasten + und - ändern. Der Regler im Spielmenü behält seinen bisherigen Bereich.'
 o_healer: Heiler verarztet Verwundete
 o_healer_descr: Der Heiler des Apothekengebäudes sucht nun verletzte Soldaten, Belagerungsgeräte, Zivilisten und Tiere auf und heilt sie. Nahe Ziele werden dabei bevorzugt. Mit jeder Heilungsanimation wird etwa 1/3 des Lebens eines Lanzenträgers geheilt. Das Schlendern durch die Gärten und Aufsuchen von Pestwolken bleibt erhalten. Nur das Schlendern durch die Burg wird ausgelassen, bis keine Verwundeten mehr in der Nähe sind.
 o_increase_path_update_tick_rate: Suche öfter nach verfügbaren Wegen

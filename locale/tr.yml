@@ -104,7 +104,7 @@ o_fix_rapid_deletion_bug_descr: Hızlı otomatik tıklama, aynı binayı artık 
 o_freetrader: Ücretsiz pazar
 o_freetrader_descr: Pazarı kaynak maliyetsiz yaparak yapay zekânın pazar kuracak kaynak bulamadığı için takılmasını önler. Çok oyunculuda pazar unutulduğunda baştan başlama veya odun için bina yıkma ihtiyacını ortadan kaldırır.
 o_gamespeed: Genişletilmiş oyun hızı sınırları
-o_gamespeed_descr: '10 ile 1000 arasında oyun hızları ekler: 90''a kadar 5''er, 200''e kadar 10''ar, üstünde 100''er adım. Oyunda + ve - tuşlarıyla ayarlanır; oyun menüsündeki hız kaydırıcısı aralığını korur.'
+o_gamespeed_descr: 'Oyun hızı aralığını 10 ile 1100 arasına genişletir. Oyun sırasında hızı + ve - tuşlarıyla ayarlayın. Oyun menüsündeki hız kaydırıcısı mevcut aralığını korur.'
 o_healer: Eczacı aynı zamanda şifacı olarak çalışsın
 o_healer_descr: |-
   Eczacı, yaralı askerleri, kuşatma makinelerini, sivilleri ve hayvanları etkin biçimde arayıp iyileştirir; en yakın hedeflerden başlar. Her iyileştirme animasyonu, bir mızrakçının sağlığının yaklaşık üçte birini yeniler. Bahçelerde gezinme ve veba bulutlarını inceleme görevleri değiştirilmez.

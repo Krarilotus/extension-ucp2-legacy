@@ -104,7 +104,7 @@ o_fix_rapid_deletion_bug_descr: Un autoclic rápido ya no demuele el mismo edifi
 o_freetrader: Mercado gratuito
 o_freetrader_descr: Elimina el coste en recursos del mercado para que la IA no se quede bloqueada por no poder construirlo. En multijugador evita tener que reiniciar o demoler edificios para conseguir madera cuando se ha olvidado construir un mercado.
 o_gamespeed: Ampliar los límites de velocidad del juego
-o_gamespeed_descr: 'Añade velocidades de juego de 10 a 1000: en pasos de 5 hasta 90, de 10 hasta 200 y de 100 por encima. Se ajustan con las teclas + y - durante la partida; el control deslizante del menú mantiene su rango.'
+o_gamespeed_descr: 'Amplía el rango de velocidad del juego de 10 a 1100. Usa las teclas + y - durante la partida. El control deslizante del menú del juego conserva su rango original.'
 o_healer: El boticario también actúa como sanador
 o_healer_descr: |-
   El boticario busca activamente soldados, máquinas de asedio, civiles y animales heridos para curarlos, empezando por los más cercanos. Cada animación de curación restaura aproximadamente un tercio de la salud de un lancero. No sustituye sus paseos por jardines ni la investigación de nubes de peste.

@@ -134,7 +134,7 @@ o_freetrader: Free trading post
 o_freetrader_descr: |
   This option makes the trading post cost no resources to prevent the AI from getting stuck due to not having enough resources to build the marketplace. In multiplayer games, this prevents the need to restart entirely or demolish buildings for wood when a trading post is forgotten.
 o_gamespeed: Extended game speed limits
-o_gamespeed_descr: 'Adds game speeds from 10 to 1000: steps of 5 up to 90, steps of 10 up to 200 and steps of 100 above. Use the + and - keys in game; the speed slider in the game menu keeps its range.'
+o_gamespeed_descr: 'Extends the game speed range to 10–1100. Use the + and - keys in game. The speed slider in the game menu keeps its original range.'
 o_healer: Apothecary worker now doubles as a healer
 o_healer_descr: |
   The healer of the apothecary building now actively seeks out injured soldiers, siege engines, civilians and animals to heal them. The nearest targets are treated first. With each healing animation about 1/3 of a spearman's health is recovered. The strolling through gardens and investigation of plague clouds is not replaced. 
