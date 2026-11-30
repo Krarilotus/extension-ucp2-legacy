@@ -87,32 +87,44 @@ return {
         
         for _, change in pairs(sortedChanges) do
           local opts = config[change]
-          -- Only load a change if anything of that change is enabled
-          if (opts.enabled and opts.enabled == true) or anyChildTrue(opts) then
-            if changes[change] ~= nil then
-                local status, returns = pcall(function() 
-                  features[change] = require(changes[change])
-                end)
-
-                if status then
-                  log(INFO, "Loaded " .. change)
-                else
-                  log(ERROR, "Error when loading " .. change .. " error: " .. returns)
-                end
+          if type(opts) ~= "table" then
+            log(ERROR, "Legacy " .. change .. " settings must be a table.")
+          elseif opts.enabled ~= nil and type(opts.enabled) ~= "boolean" then
+            log(ERROR, "Legacy " .. change .. " enabled setting must be a boolean.")
+          elseif opts.enabled == true or anyChildTrue(opts) then
+            local path = changes[change]
+            if path == nil then
+              log(ERROR, "A change was requested '" .. change .. "' for which no file exists")
+            else
+              local ok, feature = pcall(require, path)
+              if ok then
+                features[change] = feature
+                log(INFO, "Loaded " .. change)
               else
-                log(ERROR, "A change was requested '" .. change .. "' for which no file exists")           
+                log(ERROR, "Error when loading " .. change .. " error: " .. tostring(feature))
+              end
             end
           end
         end
         
+        local failed = {}
         for name, change in pairs(features) do
           log(DEBUG, "initializing: " .. name)
-          change:init(config[name])
+          local ok, reason = pcall(change.init, change, config[name])
+          if not ok then
+            log(ERROR, "Legacy " .. name .. " is off: " .. tostring(reason))
+            failed[name] = true
+          end
         end
         
         for name, change in pairs(features) do
-          log(DEBUG, "enabling: " .. name)
-          change:enable(config[name], persistentState)
+          if not failed[name] then
+            log(DEBUG, "enabling: " .. name)
+            local ok, reason = pcall(change.enable, change, config[name], persistentState)
+            if not ok then
+              log(ERROR, "Legacy " .. name .. " is off: " .. tostring(reason))
+            end
+          end
         end
 
         -- The existing save owner handles maps, saved games and replay starting
