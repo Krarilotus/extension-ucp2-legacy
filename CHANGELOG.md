@@ -1,3 +1,7 @@
+# 2.15.5
+
+- Fast placing: no "can't place that there" warning on releasing the button after a building was placed during that press.
+
 # 2.15.4
 
 - Describe the improved attack waves value as the cycle it is: of every that many attackers, 4 attack walls, 2 towers or gatehouses and the rest buildings.

@@ -20,6 +20,9 @@ return {
     init = function(self, config)
         -- 00445D8C
         self.o_fast_placing_edit = AOBScan("83 FE 63 0F 85 ? ? ? ? A1")
+        -- 00445FC0: on release, the generic placement warning is skipped for the pitch ditch
+        -- when a tile was placed during the same press
+        self.o_fast_placing_warning = AOBScan("83 FE 63 75 ? 39 2D ? ? ? ? 0F 85 ? ? ? ? 6A FF E8")
     end,
 
     enable = function(self, config)
@@ -121,6 +124,11 @@ return {
             0x64, 
         }
         writeCode(self.o_fast_placing_edit + 0 + 9 + 0 + 9 + 10 + 22, code)
+        local code = {
+         -- skip that warning for every fast-placed building, not only the pitch ditch
+            0x90, 0x90, 0x90, 0x90, 0x90
+        }
+        writeCode(self.o_fast_placing_warning, code)
     end,
 
     disable = function(self, config)
