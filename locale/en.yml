@@ -37,7 +37,7 @@ ai_attacktarget_nearest: Closest enemy
 ai_attacktarget_richest: Richest enemy
 ai_attacktarget_weakest: Weakest enemy
 ai_attackwave: More active AI attacks
-ai_attackwave_descr: Several attackers can share a wall section, and attackers also hit buildings and towers they used to ignore. After a breach, all remaining attackers go for the keep. The value is the percentage of attackers that hit buildings outside the castle before a breach.
+ai_attackwave_descr: "Several attackers can share a wall section, and attackers also hit buildings and towers they used to ignore. After a breach, most attackers go for the lord. Before a breach, the value is a cycle of attackers: in every round of that many, 4 attack walls, 2 attack towers or gatehouses and the rest attack buildings. 6 sends none to buildings, 7 one in seven; below 6, fewer or no towers."
 # we are adding a suboption here for army part split off to attack economy!
 ai_buywood: Buy additional wood
 ai_buywood_descr: |
