@@ -34,7 +34,7 @@ ai_attacktarget_nearest: A legközelebbi ellenség
 ai_attacktarget_richest: A leggazdagabb ellenség
 ai_attacktarget_weakest: A leggyengébb ellenség
 ai_attackwave: Aktívabb MI-támadások
-ai_attackwave_descr: Több támadó oszthat meg egy falszakaszt, és olyan épületeket és tornyokat is támadnak, amelyeket korábban figyelmen kívül hagytak. Áttörés után minden megmaradt támadó a vártoronyhoz indul. Az érték azon támadók százaléka, akik áttörés előtt a váron kívüli épületeket támadják.
+ai_attackwave_descr: "Több támadó oszthat meg egy falszakaszt, és olyan épületeket és tornyokat is támadnak, amelyeket korábban figyelmen kívül hagytak. Áttörés után a legtöbb támadó a várúr ellen indul. Áttörés előtt az érték a támadók egy ciklusát adja meg: minden ekkora körben 4 a falakat, 2 a tornyokat vagy kapuházakat, a többi pedig az épületeket támadja. A 6 egyet sem küld az épületekre, a 7 hétből egyet; 6 alatt kevesebb tornyot támadnak, vagy egyet sem."
 ai_buywood: Elegendő fa vásárlása
 ai_buywood_descr: Ahhoz hogy az íjkészítők stb. ne vigyék el mindig a megvásárolt fát. Az MI ezzel a beállítással mindig 2 fával többet vesz, mint ami szükséges az épületek építéséhez.
 ai_defense: Várvédő egységek megerősítése kijavítva

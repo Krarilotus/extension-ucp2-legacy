@@ -34,7 +34,7 @@ ai_attacktarget_nearest: En yakın düşman
 ai_attacktarget_richest: En zengin düşman
 ai_attacktarget_weakest: En zayıf düşman
 ai_attackwave: Daha etkin yapay zekâ saldırıları
-ai_attackwave_descr: Birden çok saldırgan aynı sur parçasını paylaşabilir ve önceden görmezden geldikleri binalara ve kulelere de saldırır. Bir gedikten sonra kalan tüm saldırganlar ana kuleye yürür. Değer, gedikten önce kale dışındaki binalara saldıran askerlerin yüzdesidir.
+ai_attackwave_descr: "Birden çok saldırgan aynı sur parçasını paylaşabilir ve önceden görmezden geldikleri binalara ve kulelere de saldırır. Gedik açıldıktan sonra saldırganların çoğu lorda yönelir. Gedik açılmadan önce bu değer bir saldırgan döngüsüdür: bu sayıdaki her turda 4'ü surlara, 2'si kulelere veya sur kapılarına, geri kalanı ise binalara saldırır. 6 binalara hiç saldırgan göndermez, 7 yedide birini gönderir; 6'nın altında kulelere daha az saldırgan gider veya hiç gitmez."
 ai_buywood: Ek odun satın al
 ai_buywood_descr: Özgün oyunda yapay zekâ bina yaparken yalnızca o bina için gereken miktarda odun alır. Bu, odun tüketen silah üretimi için pay bırakmaz. Sorunu önlemek amacıyla bu durumda 2 ek odun satın alınır.
 ai_defense: Kale savunucularını daha güvenilir biçimde yenile

@@ -34,7 +34,7 @@ ai_attacktarget_nearest: Nahegelegenster Gegner
 ai_attacktarget_richest: Reichster Gegner
 ai_attacktarget_weakest: Schwächster Gegner
 ai_attackwave: Aktivere KI-Angriffe
-ai_attackwave_descr: Mehrere Angreifer können sich ein Mauerstück teilen und greifen auch Gebäude und Türme an, die sie bisher ignoriert haben. Nach einem Durchbruch ziehen alle übrigen Angreifer zum Bergfried. Der Wert ist der Anteil der Angreifer in Prozent, die vor einem Durchbruch Gebäude außerhalb der Burg angreifen.
+ai_attackwave_descr: "Mehrere Angreifer können sich ein Mauerstück teilen und greifen auch Gebäude und Türme an, die sie bisher ignoriert haben. Nach einem Durchbruch ziehen die meisten Angreifer zum Burgherrn. Vor einem Durchbruch ist der Wert ein Zyklus von Angreifern: Von je so vielen greifen 4 Mauern, 2 Türme oder Torhäuser und die übrigen Gebäude an. 6 schickt keinen zu Gebäuden, 7 einen von sieben; unter 6 weniger oder keine zu Türmen."
 ai_buywood: Genügend Holz kaufen
 ai_buywood_descr: Damit Bogenmacher etc. nicht ständig gekauftes Bauholz wegschnappen, kauft die KI mit dieser Einstellung immer 2 Holz mehr als nötig für Gebäude.
 ai_defense: Verstärkung der Burgverteidigung fixen

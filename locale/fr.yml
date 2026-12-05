@@ -34,7 +34,7 @@ ai_attacktarget_nearest: Ennemi le plus proche
 ai_attacktarget_richest: Ennemi le plus riche
 ai_attacktarget_weakest: Ennemi le plus faible
 ai_attackwave: Attaques de l'IA plus actives
-ai_attackwave_descr: Plusieurs assaillants peuvent se partager un pan de mur et attaquent aussi les bâtiments et les tours qu'ils ignoraient. Après une brèche, tous les assaillants restants marchent sur le donjon. La valeur est le pourcentage d'assaillants qui attaquent les bâtiments hors du château avant une brèche.
+ai_attackwave_descr: "Plusieurs assaillants peuvent se partager un pan de mur et attaquent aussi les bâtiments et les tours qu'ils ignoraient. Après une brèche, la plupart des assaillants visent le seigneur. Avant une brèche, la valeur définit un cycle d'assaillants : par groupe de ce nombre, 4 attaquent les murs, 2 les tours ou corps de garde et le reste les bâtiments. 6 n'en envoie aucun aux bâtiments, 7 un sur sept ; en dessous de 6, moins de tours ou aucune."
 ai_buywood: Acheter du bois supplémentaire
 ai_buywood_descr: Dans la version vanilla, lorsqu'elles construisent un bâtiment, les IAs ne stockent du bois que pour le prix exact du bâtiment qu'elles s'apprêtent à construire. Cela ne laisse aucun matériau restant pour la production active d'armes consommant du bois. Dans ce cas-là, 2 bois supplémentaires sont stockés par l'IA afin d'éviter ce problème.
 ai_defense: Renouvellement plus fiable des défenseurs du château

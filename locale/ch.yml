@@ -34,7 +34,7 @@ ai_attacktarget_nearest: 最近的敌人
 ai_attacktarget_richest: 最富有的敌人
 ai_attacktarget_weakest: 最弱的敌人
 ai_attackwave: 更积极的 AI 进攻
-ai_attackwave_descr: 多名进攻者可以共用一段城墙，并且会攻击以前忽略的建筑和塔楼。城防被突破后，剩余进攻者全部冲向城堡主楼。该值是在突破前攻击城堡外建筑的进攻者百分比。
+ai_attackwave_descr: "多名进攻者可以共用一段城墙，并且会攻击以前忽略的建筑和塔楼。突破后，大多数进攻者会直奔领主。突破前，该数值决定进攻者的分配循环：每满该数量为一轮，其中4名攻击城墙，2名攻击塔楼或城门楼，其余攻击建筑。设为6时不派人攻击建筑，设为7时每7名派1名；低于6时攻击塔楼的更少或没有。"
 ai_buywood: 购买足够木头
 ai_buywood_descr: ai购买木头用于建筑时，将会购买2根额外的木头，防止刚购买的木头被工人拿走使得木头不足以建造目标建筑。
 ai_defense: 修复ai不会补充防守兵种

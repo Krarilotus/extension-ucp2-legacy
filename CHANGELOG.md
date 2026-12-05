@@ -1,3 +1,7 @@
+# 2.15.4
+
+- Describe the improved attack waves value as the cycle it is: of every that many attackers, 4 attack walls, 2 towers or gatehouses and the rest buildings.
+
 # 2.15.3
 
 - Require UCP 3.0.8 and verify the speed, ladder and running-spearmen patch sites before writing.

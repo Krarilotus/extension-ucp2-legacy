@@ -34,7 +34,7 @@ ai_attacktarget_nearest: Enemigo más cercano
 ai_attacktarget_richest: Enemigo más rico
 ai_attacktarget_weakest: Enemigo más débil
 ai_attackwave: Ataques de la IA más activos
-ai_attackwave_descr: Varios atacantes pueden compartir un tramo de muralla y también atacan edificios y torres que antes ignoraban. Tras una brecha, todos los atacantes restantes van a por la torre del homenaje. El valor es el porcentaje de atacantes que golpean edificios fuera del castillo antes de una brecha.
+ai_attackwave_descr: "Varios atacantes pueden compartir un tramo de muralla y también atacan edificios y torres que antes ignoraban. Tras una brecha, la mayoría de los atacantes se dirige al señor. Antes de una brecha, el valor es un ciclo de atacantes: en cada ronda de esa cantidad, 4 atacan murallas, 2 atacan torres o cuerpos de guardia y el resto ataca edificios. 6 no envía ninguno a edificios, 7 uno de cada siete; por debajo de 6, menos torres o ninguna."
 ai_buywood: Comprar madera adicional
 ai_buywood_descr: Al construir, la IA del juego original solo compra la madera exacta que necesita para el edificio. No deja un margen para la producción de armas que también consume madera. Para evitar ese problema, la IA compra 2 unidades adicionales de madera en ese caso.
 ai_defense: Reposición más fiable de los defensores del castillo
