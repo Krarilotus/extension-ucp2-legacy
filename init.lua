@@ -129,6 +129,8 @@ return {
 
         -- The existing save owner handles maps, saved games and replay starting
         -- worlds. No per-tick serialization or recorder-specific hook is needed.
+        self.attackCycle = features['ai_attackwave'] and features['ai_attackwave'].cycle
+
         modules['map-extensions']:registerSection('ucp2-legacy', persistentState)
         self.simulationStateFormat = 1
         -- Read-only export for world snapshots that cannot invoke a native save
@@ -139,6 +141,16 @@ return {
 
     disable = function(self, config)
         return false, "not implemented"
+    end,
+
+    -- The improved attack waves' target cycle, or nil while that change is
+    -- off: {counters = address, lengths = address, slider = value}. Both
+    -- addresses hold an int32 per player 0 to 8. A module sets a player's
+    -- cycle length in `lengths`; 0 uses the slider value. Of every cycle, the
+    -- first 4 picks attack walls, the next 2 towers or gatehouses, and the
+    -- rest buildings.
+    attackWaveCycle = function(self)
+        return self.attackCycle
     end,
 
 }

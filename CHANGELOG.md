@@ -1,3 +1,10 @@
+# 2.16.0
+
+- Improved attack waves keep one target cycle per player instead of one shared by all AIs.
+- Another module can give a player its own cycle length through `attackWaveCycle()`; 0 keeps the slider value.
+- Saves keep every player's cycle step. An older save gives its shared step to every player.
+- A saved step at or above a lowered slider value no longer refuses the save; that cycle starts again at its next pick.
+
 # 2.15.4
 
 - Describe the improved attack waves value as the cycle it is: of every that many attackers, 4 attack walls, 2 towers or gatehouses and the rest buildings.

@@ -1,22 +1,10 @@
 local writeCode = core.writeCode
-local writeBytes = core.writeBytes
 local AOBScan = core.AOBScan
-local compile = core.compile
-local calculateCodeSize = core.calculateCodeSize
-local allocate = core.allocate
-local allocateCode = core.allocateCode
-local getRelativeAddress = core.getRelativeAddress
-local relTo = core.relTo
-local relToLabel = core.relToLabel
-local byteRelTo = core.byteRelTo
 local readInteger = core.readInteger
-
-local itob = utils.itob
-local smallIntegerToBytes = utils.smallIntegerToBytes
 
 -- /*
 -- IMPROVED ATTACKS
--- */ 
+-- */
 --____NEW CHANGE: ai_attackwave
 return {
 
@@ -32,65 +20,75 @@ return {
     enable = function(self, config, persistentState)
 
         local theValue = config.sliderValue or 7
-        
+
         -- new DefaultHeader("ai_attackwave")
         local walls = self.ai_attackwave_edit + 1 + 4 + readInteger(self.ai_attackwave_edit + 1)
         local buildings = self.ai_attackwave_edit + 0x1C7 + 4 + readInteger(self.ai_attackwave_edit + 0x1C7)
         local towers = self.ai_attackwave_edit + 0x20F + 4 + readInteger(self.ai_attackwave_edit + 0x20F)
-        -- This selector survives calls and decides which target class is used.
-        -- Restoring RNG alone cannot reproduce an attack if this value is lost.
-        local var_type = persistentState:allocate('attack-target-cycle', 4, function(data)
-            local a, b, c, d = data:byte(1, 4)
-            local value = a + b * 256 + c * 65536 + d * 16777216
-            assert(value < math.max(1, theValue), 'Saved attack target cycle exceeds its configured range')
+        -- Per player 0 to 8: the step of its target cycle and its cycle length,
+        -- 0 for the slider value. The steps decide which target class is used,
+        -- so they belong to the saved world. Restoring RNG alone cannot
+        -- reproduce an attack if they are lost. A save with the single shared
+        -- step gives that step to every player.
+        local counters = persistentState:allocate('attack-target-cycles', 9 * 4, nil, function(handle)
+            if handle:exists('attack-target-cycle.bin') then
+                return string.rep(handle:get('attack-target-cycle.bin'), 9)
+            end
         end)
-        local back = self.ai_attackwave_edit + 0 + 5
-        local code = {
-            0xE9, function(address, index, labels)
-                local hook = {
-                    0x8B, 0x1D,  -- mov ebx,[var]
-                    itob(var_type), 
-                    0x83, 0xFB, 0x4,  -- cmp ebx,04
-                    0x7D, 0x7,  -- jge to next cmp
-                    0xE8,  -- call find wall
-                    function(index) return itob(getRelativeAddress(index, walls, -4)) end, 
-                    0xEB, 0x11,  -- jmp to inc
-                    0x83, 0xFB, 0x6,  -- cmp ebx,06
-                    0x7D, 0x7,  -- jge to last call
-                    0xE8,  -- call find fortifications
-                    function(index) return itob(getRelativeAddress(index, towers, -4)) end, 
-                    0xEB, 0x5,  -- jmp to inc
-                    0xE8,  -- call find building
-                    function(index) return itob(getRelativeAddress(index, buildings, -4)) end, 
-                    0x43,  -- inc ebx
-                    0x83, 0xFB, theValue,  -- cmp ebx,7
-                    0x7C, 0x2,  -- jl to mov
-                    0x31, 0xDB,  -- xor ebx,ebx
-                    0x89, 0x1D,  -- mov [var], ebx
-                    itob(var_type), 
-                    0xe9, relTo(back, -4)
-                }
-                local hookSize = calculateCodeSize(hook)
-                local hookAddress = allocateCode(hookSize)
-                writeCode(hookAddress, hook)
-                return itob(getRelativeAddress(address, hookAddress, -4))
-            end,
-        }
-        writeCode(self.ai_attackwave_edit + 0, code)
+        local lengths = core.allocate(9 * 4, true)
+        -- Replaces the wall search call of the wall assault target choice. The
+        -- call's argument is pushed and ecx holds the search object. In this
+        -- frame [esp+0x18] is the assaulting army group, whose owner player
+        -- is at +0x2C. A step at or above the player's cycle length starts
+        -- the cycle again.
+        local hook = core.allocateAssembly([[
+            mov edx, dword [esp + 0x18]
+            mov edx, dword [edx + 0x2C]
+            mov ebx, dword [counters + edx * 4]
+            mov edx, dword [lengths + edx * 4]
+            test edx, edx
+            jnz sized
+            mov edx, slider
+        sized:
+            cmp ebx, edx
+            jb ranged
+            xor ebx, ebx
+        ranged:
+            cmp ebx, 4
+            jge fortifications
+            call walls
+            jmp advance
+        fortifications:
+            cmp ebx, 6
+            jge others
+            call towers
+            jmp advance
+        others:
+            call buildings
+        advance:
+            mov edx, dword [esp + 0x14]
+            mov edx, dword [edx + 0x2C]
+            inc ebx
+            mov dword [counters + edx * 4], ebx
+            jmp back
+        ]], {counters = counters, lengths = lengths, slider = theValue, walls = walls, towers = towers,
+            buildings = buildings, back = self.ai_attackwave_edit + 5})
+        writeCode(self.ai_attackwave_edit, {core.jmpTo(hook)})
         local code = {
             0xEB, 0x10,  -- skip check if wallpart is taken
         }
         writeCode(self.ai_attackwave_wallcount_edit, code)
         local code = {
             0x90, 0x90, 0x90, 0x90, 0x90,  -- skip check if wallpart is broken
-            0x90, 0x90, 0x90, 0x90, 0x90, 
-            0x90, 0x90, 0x90, 
+            0x90, 0x90, 0x90, 0x90, 0x90,
+            0x90, 0x90, 0x90,
         }
         writeCode(self.ai_attackwave_wallcount_edit + 2 + 0x21, code)
         local code = {
             0x90, 0x90,  -- when a breach happens, send most troops to enemy lord
         }
         writeCode(self.ai_attackwave_lord_edit, code)
+        self.cycle = {counters = counters, lengths = lengths, slider = theValue}
     end,
 
     disable = function(self, config)

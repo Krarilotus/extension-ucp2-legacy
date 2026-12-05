@@ -8,6 +8,7 @@ local M = {}
 ---@field address integer
 ---@field size integer
 ---@field validate fun(data: string)|nil
+---@field upgrade fun(handle): string|nil
 
 ---@class PersistentFeatureState
 ---@field blocks PersistentFeatureBlock[]
@@ -21,15 +22,17 @@ end
 ---@param name string Stable name within version 1 of the save layout.
 ---@param size integer Number of owned bytes, independent of the allocation address.
 ---@param validate fun(data: string)|nil Check before any saved blocks are applied.
+---@param upgrade fun(handle): string|nil The block's data from an older save that lacks it.
 ---@return integer address
-function State:allocate(name, size, validate)
+function State:allocate(name, size, validate, upgrade)
     assert(type(name) == 'string' and name:match('^[a-z][a-z-]+$'), 'Invalid feature state name')
     assert(type(size) == 'number' and size > 0 and size % 1 == 0, 'Invalid feature state size')
     for _, block in ipairs(self.blocks) do
         assert(block.name ~= name, 'Duplicate feature state: ' .. name)
     end
     local address = core.allocate(size, true)
-    self.blocks[#self.blocks + 1] = {name = name, address = address, size = size, validate = validate}
+    self.blocks[#self.blocks + 1] = {name = name, address = address, size = size, validate = validate,
+        upgrade = upgrade}
     return address
 end
 
@@ -57,7 +60,8 @@ function State:deserialize(handle)
     local pending = {}
     for index, block in ipairs(self.blocks) do
         local path = block.name .. '.bin'
-        local data = handle:exists(path) and handle:get(path) or string.rep('\0', block.size)
+        local data = handle:exists(path) and handle:get(path)
+            or block.upgrade and block.upgrade(handle) or string.rep('\0', block.size)
         assert(type(data) == 'string' and #data == block.size, 'Invalid saved feature state: ' .. block.name)
         if block.validate then block.validate(data) end
         pending[index] = data
